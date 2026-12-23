@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+@theme {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-ivory: #f8f6f1;
+  --color-linen: #efebe2;
+  --color-field: #fbfaf7;
+  --color-line: #e7e2d7;
+  --color-line-strong: #d3ccbd;
+
+  --color-ink: #1c1a17;
+  --color-night: #141311;
+  --color-frame: #2b2925;
+  --color-reel: #3a3732;
+  --color-poster: #403c36;
+  --color-stone: #6e685e;
+  --color-mount: #7c776e;
+  --color-mount-mid: #4e4a43;
+  --color-mount-dark: #3e3a34;
+  --color-error: #a3341f;
+
+  --color-muted: #57534b;
+  --color-muted-dark: #b5afa3;
+
+  --color-gold: #c9a042;
+  --color-gold-deep: #8a6414;
+  --color-gold-pale: #ecd59a;
+
+  --color-sand-1: #cfc8ba;
+  --color-sand-2: #c2baaa;
+  --color-sand-3: #d6cfc2;
+  --color-sand-4: #bdb5a6;
+
+  --font-display: var(--font-playfair), Georgia, serif;
+  --font-sans: var(--font-poppins), system-ui, sans-serif;
+
+  --shadow-lift: 0 40px 80px -20px rgb(28 26 23 / 0.3);
+  --shadow-card: 0 30px 80px -10px rgb(28 26 23 / 0.12);
+
+  --animate-marquee: marquee 40s linear infinite;
+
+  --animate-drift: drift 18s ease-in-out infinite alternate;
+
+  @keyframes drift {
+    from {
+      scale: 1.02;
+    }
+    to {
+      scale: 1.1;
+    }
+  }
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+@layer base {
+  html {
+    @apply motion-safe:scroll-smooth;
+  }
+  section[id] {
+    @apply scroll-mt-10;
+  }
+  body {
+    @apply bg-ivory font-sans text-ink antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-normal text-balance;
+  }
+  a,
+  button,
+  input,
+  select,
+  textarea,
+  summary {
+    @apply outline-offset-4 focus-visible:outline-2 focus-visible:outline-gold;
+  }
+  button {
+    @apply cursor-pointer;
+  }
+}
+
+@utility shell {
+  @apply mx-auto w-full max-w-[1440px] px-5 sm:px-10 xl:px-20;
+}
+
+@utility eyebrow {
+  @apply text-[0.8125rem] font-medium tracking-[0.3em] text-gold-deep uppercase sm:tracking-[0.36em];
+}
+
+@utility heading {
+  @apply font-display text-[clamp(2.375rem,4vw,3.5rem)] leading-[1.1];
+}
+
+@utility field {
+  @apply mt-2 block h-[50px] w-full rounded-none border border-line-strong bg-field px-3.5 text-base font-normal tracking-normal text-ink placeholder:text-stone;
+}
+
+/* Text link with an underline that redraws on hover. */
+@utility link-line {
+  @apply inline-block bg-linear-to-r from-current to-current bg-[length:100%_1px] bg-[position:0_100%] bg-no-repeat pb-2 text-[0.8125rem] font-semibold tracking-[0.12em] uppercase transition-[background-size,color] duration-500 hover:bg-[length:35%_1px] hover:text-gold-deep;
+}
+
+@utility field-label {
+  @apply block text-[0.8125rem] font-medium tracking-[0.06em] text-muted;
+}
