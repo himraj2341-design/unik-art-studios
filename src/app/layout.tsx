@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { Playfair_Display, Poppins } from "next/font/google";
 import type { ReactNode } from "react";
+import { Intro, introScript } from "@/components/intro/Intro";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
+import { Cursor } from "@/components/ui/Cursor";
 import { MotionProvider } from "@/components/ui/Motion";
 import { pageMetadata } from "@/lib/metadata";
 import { site } from "@/lib/site";
@@ -31,8 +33,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en-IN" data-scroll-behavior="smooth" className={`${playfair.variable} ${poppins.variable}`}>
+    <html lang="en-IN" suppressHydrationWarning className={`${playfair.variable} ${poppins.variable}`}>
       <body>
+        <script dangerouslySetInnerHTML={{ __html: introScript }} />
+        <Intro />
         <noscript>
           <style>{"[data-reveal]{opacity:1!important;transform:none!important;clip-path:none!important}"}</style>
         </noscript>
@@ -40,6 +44,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <Navbar />
           {children}
           <Footer />
+          <Cursor />
         </MotionProvider>
       </body>
     </html>

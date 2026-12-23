@@ -4,7 +4,7 @@ import { FilmCard } from "@/components/films/FilmCard";
 import { PlayFilm } from "@/components/films/PlayFilm";
 import { Reels } from "@/components/films/Reels";
 import { ClosingCall } from "@/components/ui/ClosingCall";
-import { Enter, HeadlineLines, Reveal } from "@/components/ui/Motion";
+import { Enter, HeadlineLines, ImageReveal } from "@/components/ui/Motion";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { getAllFilms, getFilms, getPhotoSet } from "@/lib/media";
 import { pageMetadata } from "@/lib/metadata";
@@ -27,8 +27,8 @@ export default async function FilmsPage() {
   const reel: Film = { ...(showreel ?? emptyFilm), title: "the showreel" };
   return (
     <main className="bg-night text-ivory">
-      <section className="group relative isolate grid min-h-[640px] place-items-center overflow-hidden bg-[linear-gradient(#1a1816,#2c2a26_45%,var(--color-night))] pt-20 text-center lg:min-h-[825px]">
-        <FilmBackdrop film={reel} sizes="100vw" eager />
+      <section className="group relative isolate grid min-h-svh place-items-center overflow-hidden bg-[linear-gradient(#1a1816,#2c2a26_45%,var(--color-night))] pt-20 text-center">
+        <FilmBackdrop film={reel} sizes="100vw" eager play="view" />
         <div className="flex flex-col items-center px-4">
           <h1 className="mb-10 leading-tight uppercase">
             <HeadlineLines
@@ -62,9 +62,9 @@ export default async function FilmsPage() {
         <ul className="mt-13 grid gap-6 lg:grid-cols-2 lg:gap-8">
           {(films.length ? films : [emptyFilm, emptyFilm]).map((film, i) => (
             <li key={i}>
-              <Reveal delay={(i % 2) * 0.12}>
+              <ImageReveal delay={(i % 2) * 0.15}>
                 <FilmCard film={film} className="aspect-[4/3] bg-frame sm:aspect-video" />
-              </Reveal>
+              </ImageReveal>
             </li>
           ))}
         </ul>

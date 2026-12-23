@@ -1,51 +1,79 @@
-import { ButtonLink } from "@/components/ui/Button";
-import { Enter, HeadlineLines } from "@/components/ui/Motion";
-import { PhotoFrame } from "@/components/ui/PhotoFrame";
-import type { Photo } from "@/types/gallery";
+"use client";
 
-export function Hero({ photo }: { photo: Photo }) {
+import { motion, useScroll, useTransform, type MotionStyle } from "framer-motion";
+import { useRef } from "react";
+import { ButtonLink } from "@/components/ui/Button";
+import { LoopVideo } from "@/components/ui/LoopVideo";
+import { Enter, HeadlineLines } from "@/components/ui/Motion";
+
+/** Full-screen film that shrinks into a framed print as the page scrolls. --p runs from 0 (full) to 1 (framed). */
+export function Hero() {
+  const ref = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
+  const p = useTransform(scrollYProgress, [0, 0.75], [0, 1]);
+  const textOpacity = useTransform(scrollYProgress, [0, 0.28], [1, 0]);
+  const textY = useTransform(scrollYProgress, [0, 0.3], [0, -90]);
+  const textVisibility = useTransform(scrollYProgress, (v) => (v > 0.28 ? "hidden" : "visible"));
+  const wordOpacity = useTransform(scrollYProgress, [0.4, 0.75], [0, 1]);
+  const fromLeft = useTransform(scrollYProgress, [0.35, 0.9], ["-45%", "0%"]);
+  const fromRight = useTransform(scrollYProgress, [0.35, 0.9], ["45%", "0%"]);
+  const words = "font-display text-[clamp(2.75rem,4.5vw,5.5rem)] leading-none whitespace-nowrap";
+
   return (
-    <section className="shell relative grid items-center gap-16 overflow-hidden pt-32 pb-16 lg:min-h-[960px] lg:grid-cols-[1fr_496px] lg:gap-10 lg:pt-36 xl:pr-[106px]">
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute top-28 right-0 left-2 overflow-hidden font-display text-[clamp(8rem,17.2vw,15.5rem)] leading-none tracking-[0.06em] text-ink/5 select-none lg:top-[230px] lg:right-[400px] lg:left-[100px]"
+    <section ref={ref} className="relative h-[230svh] bg-ivory motion-reduce:h-svh">
+      <motion.div
+        style={{ "--p": p } as MotionStyle}
+        className="sticky top-0 grid h-svh place-items-center overflow-hidden [--fh:min(58svh,540px)] [--fw:min(74vw,400px)] lg:[--fw:min(28vw,440px)] motion-reduce:[--p:0]!"
       >
-        MOMENTS
-      </span>
-      <div className="relative">
-        <Enter>
-          <p className="eyebrow">Weddings · Pre-wedding · Baby showers</p>
-        </Enter>
-        <h1 className="mt-7 text-[clamp(2.875rem,5.7vw,5.125rem)] leading-[1.02] lg:mt-9">
-          <HeadlineLines
-            lines={["Every moment", "has a story.", <em key="line">Let us capture</em>, <em key="end">yours.</em>]}
-          />
-        </h1>
-        <Enter delay={0.55}>
-          <p className="mt-7 max-w-[470px] text-[1.0625rem] leading-[1.7] text-muted">
-            Photography and cinematic films for weddings, pre-wedding shoots, baby showers and the family days you will
-            want to live again.
-          </p>
-        </Enter>
-        <Enter delay={0.7} className="mt-9 flex flex-wrap gap-4">
-          <ButtonLink href="/photography" variant="ink">Explore our work</ButtonLink>
-          <ButtonLink href="/contact" variant="outline">Book your event</ButtonLink>
-        </Enter>
-      </div>
-      <Enter delay={0.25} rotate={4} className="relative mx-auto w-[86%] max-w-[496px] lg:w-full">
-        <figure className="bg-frame p-[5.6%] pb-0 shadow-lift">
-          <PhotoFrame
-            photo={photo}
-            sizes="(min-width: 1024px) 440px, 80vw"
-            hero
-            imageClassName="motion-safe:animate-drift"
-            className="aspect-[4/5] bg-stone text-ivory"
-          />
-          <figcaption className="pt-5 pb-12 text-center font-display text-2xl text-gold-pale italic sm:text-[1.875rem] lg:pb-16">
+        <motion.p
+          style={{ opacity: wordOpacity, x: fromLeft }}
+          className={`absolute top-[12%] left-[6%] motion-reduce:hidden lg:top-[34%] lg:left-[5%] ${words}`}
+        >
+          Real moments,
+        </motion.p>
+        <motion.p
+          style={{ opacity: wordOpacity, x: fromRight }}
+          className={`absolute right-[6%] bottom-[8%] text-gold-deep italic motion-reduce:hidden lg:right-[4%] lg:bottom-[30%] ${words}`}
+        >
+          beautifully kept.
+        </motion.p>
+        <div className="relative flex h-[calc(100%+(var(--fh)-100%)*var(--p))] w-[calc(100%+(var(--fw)-100%)*var(--p))] rotate-[calc(-4deg*var(--p))] flex-col overflow-hidden bg-frame p-[calc(20px*var(--p))] pb-0 shadow-lift">
+          <div className="relative min-h-0 flex-1 overflow-hidden bg-night">
+            <LoopVideo src="/videos/previews/hero.mp4" poster="/videos/previews/hero.jpg" play="view" control="right-4 bottom-4 sm:right-8 sm:bottom-8" />
+            <div className="absolute inset-0 bg-linear-to-t from-night/85 via-night/35 to-night/50 opacity-[calc(1-var(--p))]" />
+          </div>
+          <p
+            aria-hidden="true"
+            className="grid h-[calc(76px*var(--p))] shrink-0 place-items-center overflow-hidden font-display text-2xl whitespace-nowrap text-gold-pale italic opacity-(--p)"
+          >
             Forever begins here
-          </figcaption>
-        </figure>
-      </Enter>
+          </p>
+        </div>
+        <motion.div
+          style={{ opacity: textOpacity, y: textY, visibility: textVisibility }}
+          className="pointer-events-none absolute inset-0 flex items-end text-ivory motion-reduce:visible! motion-reduce:opacity-100!"
+        >
+          <div className="shell pb-14 lg:pb-18">
+            <Enter>
+              <p className="eyebrow text-gold-pale">Weddings · Pre-wedding · Baby showers</p>
+            </Enter>
+            <h1 className="mt-5 text-[clamp(2.875rem,7vw,6.75rem)] leading-[0.98]">
+              <HeadlineLines
+                lines={[
+                  "Every moment has a story.",
+                  <em key="line" className="text-gold-pale">
+                    Let us capture yours.
+                  </em>,
+                ]}
+              />
+            </h1>
+            <Enter delay={0.5} className="pointer-events-auto mt-8 flex w-fit flex-wrap items-center gap-4">
+              <ButtonLink href="/photography" variant="gold">Explore our work</ButtonLink>
+              <ButtonLink href="/contact" variant="outline-gold">Book your event</ButtonLink>
+            </Enter>
+          </div>
+        </motion.div>
+      </motion.div>
     </section>
   );
 }

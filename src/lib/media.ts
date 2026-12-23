@@ -84,13 +84,25 @@ export async function getPortfolio(): Promise<GalleryPhoto[]> {
   return Array.from({ length: longest }, (_, i) => groups.flatMap((group) => group[i] ?? [])).flat();
 }
 
-/** Videos in a folder. A photo with the same file name is used as the poster. */
+/**
+ * Videos in a folder. A photo with the same file name is used as the poster,
+ * and a clip with the same file name in videos/previews as the moving preview.
+ */
 export async function getFilms(name: string): Promise<Film[]> {
   const folder = `videos/${name}`;
-  const [videos, images] = await Promise.all([list(folder, VIDEO), list(folder, IMAGE)]);
+  const [videos, images, previews] = await Promise.all([
+    list(folder, VIDEO),
+    list(folder, IMAGE),
+    list("videos/previews", VIDEO),
+  ]);
   return videos.map((file) => {
     const poster = images.find((image) => path.parse(image).name === path.parse(file).name);
-    return { title: describe(file), video: url(folder, file), poster: poster ? url(folder, poster) : null };
+    return {
+      title: describe(file),
+      video: url(folder, file),
+      poster: poster ? url(folder, poster) : null,
+      preview: previews.includes(file) ? url("videos/previews", file) : null,
+    };
   });
 }
 

@@ -1,10 +1,10 @@
-import { ImageReveal, Parallax, Reveal } from "@/components/ui/Motion";
+import { ImageReveal, Parallax, Reveal, WordReveal } from "@/components/ui/Motion";
 import { PhotoFrame } from "@/components/ui/PhotoFrame";
 import type { Photo } from "@/types/gallery";
 
 export function About({ photos: [main, detail] }: { photos: Photo[] }) {
   return (
-    <section id="about" className="shell grid items-center gap-14 pt-24 lg:grid-cols-[1.05fr_1fr] lg:gap-24 lg:pt-36">
+    <section id="about" className="shell grid items-center gap-14 py-24 lg:grid-cols-[1.05fr_1fr] lg:gap-24 lg:py-40">
       <div className="relative pr-[14%] pb-[16%]">
         <ImageReveal>
           <Parallax className="aspect-[4/5]">
@@ -18,7 +18,7 @@ export function About({ photos: [main, detail] }: { photos: Photo[] }) {
       <Reveal>
         <p className="eyebrow">The studio</p>
         <h2 className="heading mt-5">
-          We photograph the feeling, <em>not just the function.</em>
+          <WordReveal text="We photograph the feeling, *not *just *the *function." />
         </h2>
         <div className="mt-7 max-w-[520px] space-y-5 leading-[1.75] text-muted">
           <p>

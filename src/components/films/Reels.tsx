@@ -27,7 +27,8 @@ export function Reels({ covers }: { covers: Photo[] }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`${cover.alt}, on Instagram (opens in a new tab)`}
-                className="block rounded-xl sm:rounded-2xl"
+                data-cursor="Watch"
+                className="block rounded-xl transition-transform duration-500 ease-out hover:-translate-y-3 hover:-rotate-2 sm:rounded-2xl"
               >
                 <ImageReveal delay={i * 0.12}>
                   <PhotoFrame

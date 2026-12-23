@@ -1,10 +1,10 @@
-import { Enter, HeadlineLines } from "@/components/ui/Motion";
+import { Enter, FanOut, HeadlineLines } from "@/components/ui/Motion";
 import { PhotoFrame } from "@/components/ui/PhotoFrame";
 import type { Photo } from "@/types/gallery";
 
 export function PhotographyHero({ photos }: { photos: Photo[] }) {
   return (
-    <section className="shell relative grid items-center gap-16 overflow-hidden pt-32 pb-16 lg:min-h-[724px] lg:grid-cols-[1fr_516px] lg:gap-8 lg:pt-40 xl:pr-[104px]">
+    <section className="shell relative grid items-center gap-16 overflow-hidden pt-32 pb-16 lg:min-h-[724px] lg:grid-cols-[1fr_1.05fr] lg:gap-8 lg:pt-40">
       <span
         aria-hidden="true"
         className="pointer-events-none absolute top-28 right-0 left-2 overflow-hidden font-display text-[clamp(8rem,16vw,14.5rem)] leading-none tracking-[0.04em] text-ink/5 select-none lg:top-[294px] lg:right-[400px] lg:left-[108px]"
@@ -25,16 +25,17 @@ export function PhotographyHero({ photos }: { photos: Photo[] }) {
           </p>
         </Enter>
       </div>
-      <Enter delay={0.25} rotate={-3} className="relative mx-auto w-[92%] max-w-[516px] lg:w-full">
+      <Enter delay={0.25} rotate={-3} className="relative mx-auto w-[92%] max-w-[680px] lg:w-full">
         <div className="grid grid-cols-3 items-center gap-2.5 bg-mount px-[5.5%] py-[9%] shadow-lift">
           {photos.map((photo, i) => (
-            <PhotoFrame
-              key={i}
-              photo={photo}
-              sizes="(min-width: 1024px) 150px, 30vw"
-              hero
-              className={`text-ivory ${i === 1 ? "aspect-[3/5] bg-mount-dark" : "aspect-[3/4] bg-mount-mid"}`}
-            />
+            <FanOut key={i} from={1 - i}>
+              <PhotoFrame
+                photo={photo}
+                sizes="(min-width: 1024px) 210px, 30vw"
+                hero
+                className={`text-ivory shadow-card ${i === 1 ? "aspect-[3/5] bg-mount-dark" : "aspect-[3/4] bg-mount-mid"}`}
+              />
+            </FanOut>
           ))}
         </div>
       </Enter>

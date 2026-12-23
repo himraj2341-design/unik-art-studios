@@ -1,40 +1,39 @@
 import { FilmCard } from "@/components/films/FilmCard";
 import { About } from "@/components/home/About";
 import { BehindTheScenes } from "@/components/home/BehindTheScenes";
+import { GrowingFilm } from "@/components/home/GrowingFilm";
 import { Hero } from "@/components/home/Hero";
 import { Marquee } from "@/components/home/Marquee";
 import { Process } from "@/components/home/Process";
 import { SelectedFrames } from "@/components/home/SelectedFrames";
 import { Services } from "@/components/home/Services";
 import { ClosingCall } from "@/components/ui/ClosingCall";
-import { Reveal } from "@/components/ui/Motion";
 import { services } from "@/data/services";
 import { getAllFilms, getPhotos, getPhotoSet, getServicePhoto } from "@/lib/media";
 
 export default async function HomePage() {
-  const [[hero], about, servicePhotos, selected, studio, [film]] = await Promise.all([
-    getPhotoSet("hero", ["Hero couple photo"]),
+  const [about, servicePhotos, selected, studio, [film]] = await Promise.all([
     getPhotoSet("about", ["Candid family photo", "Detail photo"]),
     Promise.all(services.map(({ slug, title }) => getServicePhoto(slug, title))),
-    getPhotoSet("selected", ["Wedding photo", "Pre-wedding photo", "Maternity photo"]),
+    getPhotoSet("selected", ["Wedding", "Pre-wedding", "Maternity", "Detail", "Family", "Couple"]),
     getPhotos("studio"),
     getAllFilms(),
   ]);
   return (
     <main>
-      <Hero photo={hero} />
+      <Hero />
       <Marquee />
       <About photos={about} />
       <Services photos={servicePhotos} />
-      <section className="shell py-24 lg:py-30">
-        <Reveal>
-          <h2 className="eyebrow mb-4 text-center font-sans">Featured film</h2>
+      <section className="py-20 lg:py-28">
+        <h2 className="eyebrow mb-8 text-center font-sans">Featured film</h2>
+        <GrowingFilm>
           <FilmCard
             film={film ?? { title: "[Bride] & [Groom]", video: null, poster: null }}
             large
-            className="aspect-[4/5] bg-poster shadow-lift sm:aspect-[2/1]"
+            className="h-[88svh] bg-poster"
           />
-        </Reveal>
+        </GrowingFilm>
       </section>
       <SelectedFrames photos={selected} />
       <BehindTheScenes photos={studio} />

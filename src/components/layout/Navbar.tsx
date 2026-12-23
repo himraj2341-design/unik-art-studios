@@ -28,9 +28,10 @@ export function Navbar() {
   const [open, setOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
 
-  const dark = pathname === "/films";
+  const overFilm = pathname === "/" && !scrolled && !open;
+  const dark = pathname === "/films" || overFilm;
   const accent = dark ? "text-gold-pale" : "text-gold-deep";
-  const surface = dark ? "bg-night" : "bg-ivory";
+  const surface = pathname === "/films" ? "bg-night" : "bg-ivory";
 
   useEffect(() => {
     if (!open) return;
@@ -44,7 +45,7 @@ export function Navbar() {
   }, [open]);
 
   return (
-    <header className={`fixed inset-x-0 top-0 z-40 ${dark ? "text-ivory" : ""}`}>
+    <header className={`fixed inset-x-0 top-0 z-40 transition-colors duration-500 ${dark ? "text-ivory" : ""}`}>
       <div
         aria-hidden="true"
         className={`absolute inset-0 border-b transition-opacity duration-500 ${surface} ${dark ? "border-reel" : "border-line"} ${scrolled || open ? "opacity-100" : "opacity-0"}`}
@@ -97,6 +98,7 @@ export function Navbar() {
         {open && (
           <motion.nav
             id="mobile-menu"
+            data-lenis-prevent
             aria-label="Main"
             initial={{ clipPath: "inset(0% 0% 100% 0%)" }}
             animate={{ clipPath: "inset(0% 0% 0% 0%)" }}

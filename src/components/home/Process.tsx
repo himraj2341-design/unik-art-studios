@@ -1,4 +1,4 @@
-import { Reveal } from "@/components/ui/Motion";
+import { DrawnLine, Reveal } from "@/components/ui/Motion";
 import { site } from "@/lib/site";
 
 const steps = [
@@ -31,7 +31,8 @@ export function Process() {
       <ol className="mt-14 grid gap-12 lg:grid-cols-3">
         {steps.map(({ numeral, title, text }, i) => (
           <li key={numeral}>
-            <Reveal delay={i * 0.12} className="border-t border-gold pt-8">
+            <DrawnLine delay={i * 0.35} />
+            <Reveal delay={0.2 + i * 0.35} className="pt-8">
               <span aria-hidden="true" className="font-display text-[2.5rem] leading-none text-gold-deep italic">
                 {numeral}
               </span>

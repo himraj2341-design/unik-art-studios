@@ -14,4 +14,6 @@ export type Film = {
   title: string;
   video: string | null;
   poster: string | null;
+  /** Short silent clip that moves behind the title. */
+  preview?: string | null;
 };

@@ -1,12 +1,16 @@
 import type { ReactNode } from "react";
 import { ButtonLink } from "./Button";
-import { Reveal } from "./Motion";
+import { Star } from "./Logo";
+import { Reveal, ScrollTurn } from "./Motion";
 
 export function ClosingCall({ title, text, button }: { title: ReactNode; text?: string; button: string }) {
   return (
-    <section className="bg-ink text-ivory">
-      <Reveal className="shell py-24 text-center lg:py-28">
-        <h2 className="text-[clamp(2.75rem,5.2vw,4.75rem)] leading-[1.05]">{title}</h2>
+    <section className="relative isolate overflow-hidden bg-ink text-ivory">
+      <ScrollTurn className="absolute top-1/2 left-1/2 -z-10 size-[min(150vw,900px)] -translate-1/2 text-frame">
+        <Star className="size-full" />
+      </ScrollTurn>
+      <Reveal className="shell py-32 text-center lg:py-44">
+        <h2 className="text-[clamp(3rem,7.4vw,7rem)] leading-[1.05]">{title}</h2>
         {text && <p className="mx-auto mt-6 max-w-[520px] leading-[1.7] text-muted-dark">{text}</p>}
         <div className="mt-8">
           <ButtonLink href="/contact" variant="gold">

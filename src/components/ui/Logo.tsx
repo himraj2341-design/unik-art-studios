@@ -1,14 +1,21 @@
 import Link from "next/link";
 import { site } from "@/lib/site";
 
-const starPath = "M818 632c-10 48-34 74-85 86 51 12 75 36 85 84 10-48 34-72 84-84-50-12-74-38-84-86Z";
+export const starPath = "M818 632c-10 48-34 74-85 86 51 12 75 36 85 84 10-48 34-72 84-84-50-12-74-38-84-86Z";
 
-function LogoMark({ className }: { className?: string }) {
+/** The three shapes of the logo mark. The last one has the star cut out of it. */
+export const markPaths = [
+  "M278 635 518 456l6 8v301c0 30 14 49 39 58-25 35-66 55-111 55-96 0-174-78-174-174Z",
+  "M566 364 741 224l4 6v402L571 808l-5-2Z",
+  "m904 488 6 8 62 424-10 1-295-181 2-7Z",
+];
+
+export function LogoMark({ className }: { className?: string }) {
   return (
     <svg viewBox="278 224 694 697" fill="currentColor" aria-hidden="true" className={className}>
-      <path d="M278 635 518 456l6 8v301c0 30 14 49 39 58-25 35-66 55-111 55-96 0-174-78-174-174Z" />
-      <path d="M566 364 741 224l4 6v402L571 808l-5-2Z" />
-      <path fillRule="evenodd" d={`m904 488 6 8 62 424-10 1-295-181 2-7Z${starPath}`} />
+      <path d={markPaths[0]} />
+      <path d={markPaths[1]} />
+      <path fillRule="evenodd" d={markPaths[2] + starPath} />
     </svg>
   );
 }

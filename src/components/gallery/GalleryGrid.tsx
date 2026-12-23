@@ -16,6 +16,7 @@ export function GalleryGrid({ photos, onOpen }: { photos: GalleryPhoto[]; onOpen
               onClick={() => onOpen(i)}
               aria-label={`Open ${photo.alt}`}
               style={{ aspectRatio: `${photo.width} / ${photo.height}` }}
+              data-cursor="View"
               className={`group relative grid w-full place-items-center overflow-hidden -outline-offset-4 ${tints[i % tints.length]}`}
             >
               {photo.src ? (
@@ -29,6 +30,14 @@ export function GalleryGrid({ photos, onOpen }: { photos: GalleryPhoto[]; onOpen
                 />
               ) : (
                 <span className="px-2 text-center text-sm">{photo.alt}</span>
+              )}
+              {photo.src && (
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-x-0 bottom-0 translate-y-full bg-linear-to-t from-night/85 to-transparent px-5 pt-16 pb-5 text-left font-display text-xl text-ivory italic transition-transform duration-500 ease-out group-hover:translate-y-0 group-focus-visible:translate-y-0 max-lg:hidden"
+                >
+                  {photo.alt}
+                </span>
               )}
             </button>
           </ImageReveal>
