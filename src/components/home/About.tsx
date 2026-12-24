@@ -4,15 +4,17 @@ import type { Photo } from "@/types/gallery";
 
 export function About({ photos: [main, detail] }: { photos: Photo[] }) {
   return (
-    <section id="about" className="shell grid items-center gap-14 py-24 lg:grid-cols-[1.05fr_1fr] lg:gap-24 lg:py-40">
+    <section id="about" className="relative isolate">
+      <div aria-hidden="true" className="light-leak" />
+      <div className="shell grid items-center gap-14 py-24 lg:grid-cols-[1.05fr_1fr] lg:gap-24 lg:py-40">
       <div className="relative pr-[14%] pb-[16%]">
         <ImageReveal>
           <Parallax className="aspect-[4/5]">
-            <PhotoFrame photo={main} sizes="(min-width: 1024px) 560px, 80vw" className="h-full bg-sand-1" />
+            <PhotoFrame photo={main} sizes="(min-width: 1024px) 560px, 80vw" className="h-full bg-tint" />
           </Parallax>
         </ImageReveal>
-        <ImageReveal delay={0.25} className="absolute right-0 bottom-0 w-[46%] border-8 border-ivory lg:border-12">
-          <PhotoFrame photo={detail} sizes="(min-width: 1024px) 280px, 45vw" className="aspect-square bg-sand-2" />
+        <ImageReveal delay={0.25} className="absolute right-0 bottom-0 w-[46%] border-8 border-white lg:border-12">
+          <PhotoFrame photo={detail} sizes="(min-width: 1024px) 280px, 45vw" className="aspect-square bg-tint" />
         </ImageReveal>
       </div>
       <Reveal>
@@ -35,6 +37,7 @@ export function About({ photos: [main, detail] }: { photos: Photo[] }) {
           </p>
         </div>
       </Reveal>
+      </div>
     </section>
   );
 }

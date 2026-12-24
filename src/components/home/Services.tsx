@@ -60,7 +60,7 @@ export function Services({ photos }: { photos: Photo[] }) {
       id="services"
       ref={section}
       style={travel ? { height: `calc(100vh + ${travel}px)` } : undefined}
-      className="bg-night text-ivory"
+      className="bg-night text-white"
     >
       <div className={pinned ? "sticky top-0 flex h-screen flex-col justify-center overflow-clip pt-16" : "py-24"}>
         <motion.div
@@ -71,11 +71,11 @@ export function Services({ photos }: { photos: Photo[] }) {
         >
           <div data-panel className="flex w-[80vw] shrink-0 snap-start flex-col justify-center sm:w-[420px] lg:w-[34vw]">
             <Reveal>
-              <p className="eyebrow text-gold-pale">What we do</p>
+              <p className="eyebrow text-silver">What we do</p>
               <h2 className="mt-5 font-display text-[clamp(2.75rem,5.4vw,5.5rem)] leading-[1.02]">
-                Every celebration, <em className="block text-gold-pale">every frame.</em>
+                Every celebration, <em className="block text-silver">every frame.</em>
               </h2>
-              <p className="mt-7 max-w-[380px] leading-[1.7] text-muted-dark">
+              <p className="mt-7 max-w-[380px] leading-[1.7] text-muted">
                 One team covering photographs and films, so your story looks the same everywhere it is shared.
               </p>
             </Reveal>
@@ -86,8 +86,8 @@ export function Services({ photos }: { photos: Photo[] }) {
               <div className="mt-6 flex items-start justify-between gap-8 max-lg:flex-col max-lg:gap-4">
                 <div>
                   <h3 className="text-[1.75rem] leading-tight">{title}</h3>
-                  <p className="mt-2 max-w-[380px] text-[0.9375rem] leading-[1.6] text-muted-dark">{text}</p>
-                  <Link href={cta.href} aria-label={`${cta.label}: ${title}`} className="link-line mt-4 text-gold-pale hover:text-gold">
+                  <p className="mt-2 max-w-[380px] text-[0.9375rem] leading-[1.6] text-muted">{text}</p>
+                  <Link href={cta.href} aria-label={`${cta.label}: ${title}`} className="link-line mt-4 text-silver hover:text-silver">
                     {cta.label}
                   </Link>
                 </div>
@@ -96,17 +96,17 @@ export function Services({ photos }: { photos: Photo[] }) {
           ))}
           <div data-panel className="flex w-[80vw] shrink-0 snap-start flex-col items-start justify-center self-center sm:w-[420px]">
             <p className="font-display text-[clamp(2.25rem,3.6vw,3.5rem)] leading-tight">
-              Pick the one that <em className="text-gold-pale">fits your day.</em>
+              Pick the one that <em className="text-silver">fits your day.</em>
             </p>
             <div className="mt-8">
-              <ButtonLink href="/packages" variant="gold">See packages and prices</ButtonLink>
+              <ButtonLink href="/packages" variant="solid">See packages and prices</ButtonLink>
             </div>
           </div>
         </motion.div>
         {travel > 0 && (
-          <div aria-hidden="true" className="absolute inset-x-20 bottom-8 h-px bg-reel">
+          <div aria-hidden="true" className="absolute inset-x-20 bottom-8 h-px bg-tint">
             <motion.div style={{ x: starX }} className="absolute inset-0">
-              <Star className="absolute -top-2.5 -left-2.5 size-5 text-gold" />
+              <Star className="absolute -top-2.5 -left-2.5 size-5 text-silver" />
             </motion.div>
           </div>
         )}
@@ -125,7 +125,7 @@ function Panel({ photo, progress, moving }: { photo: Photo; progress: MotionValu
           photo={photo}
           sizes="(min-width: 1024px) 900px, 80vw"
           imageClassName="transition-transform duration-1000 ease-out group-hover:scale-105"
-          className="h-[100vw] max-h-[480px] bg-poster lg:h-[50vh] lg:max-h-none"
+          className="h-[100vw] max-h-[480px] bg-tint lg:h-[50vh] lg:max-h-none"
         />
       </motion.div>
     </div>

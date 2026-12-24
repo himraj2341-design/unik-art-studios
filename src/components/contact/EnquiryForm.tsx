@@ -98,7 +98,7 @@ export function EnquiryForm() {
       ref={form}
       noValidate
       onSubmit={onSubmit}
-      className="grid items-start gap-6 border border-line bg-white p-5 shadow-card sm:grid-cols-2 sm:p-10 lg:p-14"
+      className="grid items-start gap-6 rounded-3xl border border-line-strong bg-night p-5 sm:grid-cols-2 sm:p-10 lg:p-14"
     >
       <Field name="name" label="Full name" error={errors.name}>
         <input {...props("name")} required autoComplete="name" placeholder="Your name" />
@@ -127,7 +127,7 @@ export function EnquiryForm() {
         <div className="mt-2 flex flex-wrap gap-x-7">
           {interests.map((interest, i) => (
             <label key={interest} className="flex min-h-11 items-center gap-3 text-[0.9375rem]">
-              <input type="checkbox" name="interest" value={interest} defaultChecked={i === 0} className="size-[18px] accent-gold-deep" />
+              <input type="checkbox" name="interest" value={interest} defaultChecked={i === 0} className="size-[18px] accent-white scheme-dark" />
               {interest}
             </label>
           ))}
@@ -141,7 +141,7 @@ export function EnquiryForm() {
           className="field h-30 py-3"
         />
       </Field>
-      <button type="submit" className={`${buttonClass("ink")} min-h-14 sm:col-span-2`}>
+      <button type="submit" className={`${buttonClass("solid")} min-h-14 sm:col-span-2`}>
         Send enquiry
       </button>
       <div role="status" className="empty:hidden sm:col-span-2">
@@ -151,13 +151,13 @@ export function EnquiryForm() {
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4 }}
-            className={`border-l-2 py-1 pl-4 text-sm leading-relaxed ${result.ok ? "border-gold" : "border-error"}`}
+            className={`border-l-2 py-1 pl-4 text-sm leading-relaxed ${result.ok ? "border-white" : "border-error"}`}
           >
             {result.text}
             {result.link && (
               <>
                 {" "}
-                <a href={result.link} target="_blank" rel="noopener noreferrer" className="text-gold-deep underline">
+                <a href={result.link} target="_blank" rel="noopener noreferrer" className="text-silver underline">
                   Open WhatsApp again
                 </a>
               </>

@@ -2,7 +2,7 @@ import Image from "next/image";
 import { ImageReveal } from "@/components/ui/Motion";
 import type { GalleryPhoto } from "@/types/gallery";
 
-const tints = ["bg-sand-1", "bg-sand-2", "bg-sand-3", "bg-sand-4"];
+const tints = ["bg-tint", "bg-tint", "bg-tint", "bg-tint"];
 
 /** Masonry columns that keep every photo's own proportions. */
 export function GalleryGrid({ photos, onOpen }: { photos: GalleryPhoto[]; onOpen: (index: number) => void }) {
@@ -34,7 +34,7 @@ export function GalleryGrid({ photos, onOpen }: { photos: GalleryPhoto[]; onOpen
               {photo.src && (
                 <span
                   aria-hidden="true"
-                  className="absolute inset-x-0 bottom-0 translate-y-full bg-linear-to-t from-night/85 to-transparent px-5 pt-16 pb-5 text-left font-display text-xl text-ivory italic transition-transform duration-500 ease-out group-hover:translate-y-0 group-focus-visible:translate-y-0 max-lg:hidden"
+                  className="absolute inset-x-0 bottom-0 translate-y-full bg-linear-to-t from-night/85 to-transparent px-5 pt-16 pb-5 text-left font-display text-xl text-white italic transition-transform duration-500 ease-out group-hover:translate-y-0 group-focus-visible:translate-y-0 max-lg:hidden"
                 >
                   {photo.alt}
                 </span>

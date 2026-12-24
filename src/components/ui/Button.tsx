@@ -2,10 +2,9 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 const styles = {
-  gold: "bg-gold text-ink hover:bg-gold-pale",
-  ink: "bg-ink text-white hover:bg-poster",
-  outline: "border border-ink text-ink hover:bg-ink hover:text-white",
-  "outline-gold": "border border-gold-pale text-gold-pale hover:bg-gold-pale hover:text-ink",
+  solid: "bg-white text-ink hover:bg-silver",
+  outline: "border border-white hover:bg-white hover:text-ink",
+  ink: "bg-ink text-white hover:bg-tint",
 };
 
 export const buttonClass = (variant: keyof typeof styles) =>

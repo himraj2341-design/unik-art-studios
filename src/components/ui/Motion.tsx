@@ -228,7 +228,7 @@ export function DrawnLine({ delay = 0 }: { delay?: number }) {
   return (
     <motion.div
       data-reveal
-      className="h-px origin-left bg-gold"
+      className="h-px origin-left bg-white"
       initial={{ scaleX: 0 }}
       whileInView={{ scaleX: 1 }}
       viewport={{ once: true }}
@@ -265,5 +265,35 @@ export function FanOut({ children, from }: { children: ReactNode; from: number }
     >
       {children}
     </motion.div>
+  );
+}
+
+/** Shows its content in black and white, then lets the colour in as it reaches the middle of the screen. */
+export function Bloom({ children, className }: { children: ReactNode; className?: string }) {
+  return (
+    <motion.div
+      data-reveal
+      className={className}
+      initial={{ filter: "grayscale(1)" }}
+      whileInView={{ filter: "grayscale(0)" }}
+      viewport={{ once: true, margin: "0px 0px -42% 0px" }}
+      transition={{ duration: 1.6, ease: "easeOut" }}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+/** Rises by `distance` px while it crosses the screen, so neighbours with different distances drift apart. */
+export function Drift({ children, distance, className }: { children: ReactNode; distance: number; className?: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+  const y = useTransform(scrollYProgress, [0, 1], [distance, -distance]);
+  return (
+    <div ref={ref} className={className}>
+      <motion.div style={{ y }} className="motion-reduce:transform-none!">
+        {children}
+      </motion.div>
+    </div>
   );
 }

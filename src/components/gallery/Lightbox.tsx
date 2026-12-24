@@ -30,7 +30,7 @@ export function Lightbox({
   }
 
   const arrow =
-    "absolute z-10 grid size-12 place-items-center transition-colors hover:text-gold-pale max-sm:bottom-2 sm:top-1/2 sm:-translate-y-1/2";
+    "absolute z-10 grid size-12 place-items-center transition-colors hover:text-silver max-sm:bottom-2 sm:top-1/2 sm:-translate-y-1/2";
 
   return (
     <Modal
@@ -70,14 +70,14 @@ export function Lightbox({
           <div
             data-keep-open
             style={{ aspectRatio: `${photo.width} / ${photo.height}` }}
-            className="grid h-[min(70dvh,60vw)] max-w-full place-items-center bg-stone text-sm"
+            className="grid h-[min(70dvh,60vw)] max-w-full place-items-center bg-tint text-sm"
           >
             {photo.alt}
           </div>
         )}
-        <figcaption className="shrink-0 text-center text-sm text-muted-dark">{photo.alt}</figcaption>
+        <figcaption className="shrink-0 text-center text-sm text-muted">{photo.alt}</figcaption>
       </motion.figure>
-      <p className="absolute top-6 left-5 text-sm text-muted-dark tabular-nums sm:top-8 sm:left-8" aria-live="polite">
+      <p className="absolute top-6 left-5 text-sm text-muted tabular-nums sm:top-8 sm:left-8" aria-live="polite">
         <span className="sr-only">Photo </span>
         {index + 1} / {photos.length}
       </p>

@@ -29,7 +29,7 @@ export function Star({ className }: { className?: string }) {
   );
 }
 
-export function Logo({ dark = false, small = false }: { dark?: boolean; small?: boolean }) {
+export function Logo({ small = false }: { small?: boolean }) {
   return (
     <Link href="/" className="flex shrink-0 items-center gap-3" aria-label={`${site.name}, home`}>
       <LogoMark className={small ? "size-8" : "size-10 sm:size-11"} />
@@ -37,10 +37,10 @@ export function Logo({ dark = false, small = false }: { dark?: boolean; small?: 
         <span
           className={`block font-display leading-tight whitespace-nowrap ${small ? "text-[1.375rem]" : "text-2xl sm:text-[1.75rem]"}`}
         >
-          Unik Art <em className={dark ? "text-gold-pale" : "text-gold-deep"}>Studios</em>
+          Unik Art <em>Studios</em>
         </span>
         {!small && (
-          <span className={`block text-[0.6875rem] tracking-[0.25em] uppercase ${dark ? "text-muted-dark" : "text-muted"}`}>
+          <span className="block text-[0.6875rem] tracking-[0.25em] text-muted uppercase">
             Since {site.sinceYear}
           </span>
         )}

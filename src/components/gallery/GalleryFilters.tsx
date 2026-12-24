@@ -30,14 +30,14 @@ export function GalleryFilters({
           aria-pressed={value === slug}
           onClick={() => onChange(slug)}
           className={`relative min-h-11 border px-5 text-sm transition-colors duration-300 ${
-            value === slug ? "border-ink text-white" : "border-line-strong hover:border-ink"
+            value === slug ? "border-white text-ink" : "border-line-strong hover:border-white"
           }`}
         >
           {value === slug && (
             <motion.span
               layoutId="gallery-filter"
               transition={{ duration: 0.4, ease }}
-              className="absolute inset-0 bg-ink"
+              className="absolute inset-0 bg-white"
             />
           )}
           <span className="relative">{title}</span>

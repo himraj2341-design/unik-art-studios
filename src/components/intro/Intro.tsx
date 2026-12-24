@@ -18,7 +18,7 @@ export function Intro() {
           <g className="intro-zoom">
             <g transform="translate(-278 -224)">
               <path fillRule="evenodd" className="fill-night" d={`M-30000-30000H30000V30000H-30000Z${starPath}`} />
-              <g className="intro-fill fill-gold">
+              <g className="intro-fill fill-white">
                 <path d={markPaths[0]} />
                 <path d={markPaths[1]} />
                 <path fillRule="evenodd" d={markPaths[2] + starPath} />
@@ -35,7 +35,7 @@ export function Intro() {
         </svg>
         <p className="intro-name">
           {words.map((word) => (
-            <span key={word} className={word === "Studios" ? "text-gold-pale italic" : ""}>
+            <span key={word} className={word === "Studios" ? "text-silver italic" : ""}>
               {[...word].map((char, i) => (
                 <span key={i} style={{ animationDelay: `${1.25 + letter++ * 0.035}s` }}>
                   {char}

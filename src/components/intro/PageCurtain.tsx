@@ -20,7 +20,7 @@ export function PageCurtain() {
       animate={{ clipPath: "inset(0% 0% 100% 0%)" }}
       transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1], delay: 0.25 }}
       onAnimationComplete={() => setShow(false)}
-      className="pointer-events-none fixed inset-0 z-50 grid place-items-center bg-night text-gold motion-reduce:hidden"
+      className="pointer-events-none fixed inset-0 z-50 grid place-items-center bg-night text-silver motion-reduce:hidden"
     >
       <motion.div initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ duration: 0.35 }}>
         <LogoMark className="size-20" />

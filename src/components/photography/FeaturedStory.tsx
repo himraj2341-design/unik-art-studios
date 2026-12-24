@@ -7,17 +7,17 @@ import type { Photo } from "@/types/gallery";
 export function FeaturedStory({ photos: [main, ...details] }: { photos: Photo[] }) {
   const sizes = "(min-width: 1024px) 320px, 50vw";
   return (
-    <section className="bg-linen">
+    <section id="story" className="bg-coal">
       <div className="shell grid items-center gap-12 py-20 lg:grid-cols-2 lg:gap-16 lg:py-30">
         <div className="grid grid-cols-2 gap-3 sm:gap-5">
           <ImageReveal className="row-span-2">
             <Parallax className="h-full">
-              <PhotoFrame photo={main} sizes={sizes} className="h-full bg-sand-2" />
+              <PhotoFrame photo={main} sizes={sizes} className="h-full bg-tint" />
             </Parallax>
           </ImageReveal>
           {details.map((photo, i) => (
             <ImageReveal key={i} delay={0.12 * (i + 1)}>
-              <PhotoFrame photo={photo} sizes={sizes} className={`aspect-square ${i ? "bg-sand-3" : "bg-sand-1"}`} />
+              <PhotoFrame photo={photo} sizes={sizes} className={`aspect-square ${i ? "bg-tint" : "bg-tint"}`} />
             </ImageReveal>
           ))}
         </div>

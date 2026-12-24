@@ -7,17 +7,17 @@ import type { Photo } from "@/types/gallery";
 /** Instagram section: covers come from public/images/reels. */
 export function Reels({ covers }: { covers: Photo[] }) {
   return (
-    <section className="bg-ink">
+    <section className="bg-coal">
       <div className="shell grid items-center gap-14 py-20 lg:grid-cols-[1fr_1.7fr] lg:py-30">
         <Reveal>
-          <p className="eyebrow text-gold-pale">Instagram reels</p>
+          <p className="eyebrow text-silver">Instagram reels</p>
           <h2 className="heading mt-5">
             Made to be <em className="block">shared</em>
           </h2>
-          <p className="mt-6 mb-7 leading-[1.7] text-muted-dark">
+          <p className="mt-6 mb-7 leading-[1.7] text-muted">
             Short vertical edits of your haldi, sangeet, pre-wedding or baby shower, ready within {site.reelDays} days.
           </p>
-          <ButtonLink href={site.social.Instagram} variant="outline-gold">Follow @{site.instagramHandle}</ButtonLink>
+          <ButtonLink href={site.social.Instagram} variant="outline">Follow @{site.instagramHandle}</ButtonLink>
         </Reveal>
         <ul className="grid grid-cols-3 gap-2.5 sm:gap-5">
           {covers.map((cover, i) => (
@@ -34,7 +34,7 @@ export function Reels({ covers }: { covers: Photo[] }) {
                   <PhotoFrame
                     photo={cover}
                     sizes="(min-width: 1024px) 245px, 33vw"
-                    className={`aspect-[3/5] rounded-xl text-muted-dark sm:rounded-2xl ${i === 1 ? "bg-poster" : "bg-reel"}`}
+                    className={`aspect-[3/5] rounded-xl text-muted sm:rounded-2xl ${i === 1 ? "bg-tint" : "bg-tint"}`}
                   />
                 </ImageReveal>
               </a>

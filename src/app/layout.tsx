@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Playfair_Display, Poppins } from "next/font/google";
+import { Bodoni_Moda, Nunito_Sans } from "next/font/google";
 import type { ReactNode } from "react";
 import { Intro, introScript } from "@/components/intro/Intro";
 import { Footer } from "@/components/layout/Footer";
@@ -10,15 +10,15 @@ import { pageMetadata } from "@/lib/metadata";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-const playfair = Playfair_Display({
+const bodoni = Bodoni_Moda({
   subsets: ["latin"],
+  axes: ["opsz"],
   style: ["normal", "italic"],
-  variable: "--font-playfair",
+  variable: "--font-bodoni",
 });
-const poppins = Poppins({
+const nunito = Nunito_Sans({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-poppins",
+  variable: "--font-nunito",
 });
 
 export const metadata: Metadata = {
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en-IN" suppressHydrationWarning className={`${playfair.variable} ${poppins.variable}`}>
+    <html lang="en-IN" suppressHydrationWarning className={`${bodoni.variable} ${nunito.variable}`}>
       <body>
         <script dangerouslySetInnerHTML={{ __html: introScript }} />
         <Intro />

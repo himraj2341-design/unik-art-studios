@@ -23,7 +23,7 @@ export function BehindTheScenes({ photos }: { photos: Photo[] }) {
         {photos.slice(0, 4).map((photo, i) => (
           <li key={photo.src} className={spans[i]}>
             <ImageReveal delay={(i % 2) * 0.12}>
-              <PhotoFrame photo={photo} sizes="(min-width: 640px) 50vw, 100vw" className="h-[320px] bg-sand-1 lg:h-[440px]" />
+              <PhotoFrame photo={photo} sizes="(min-width: 640px) 50vw, 100vw" className="h-[320px] bg-tint lg:h-[440px]" />
             </ImageReveal>
           </li>
         ))}

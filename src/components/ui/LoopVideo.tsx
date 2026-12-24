@@ -74,7 +74,7 @@ export function LoopVideo({
           type="button"
           onClick={() => setPaused(!paused)}
           aria-label={paused ? "Play background film" : "Pause background film"}
-          className={`absolute z-10 grid size-11 place-items-center rounded-full border border-ivory/60 text-ivory transition-colors hover:bg-ivory hover:text-ink ${control}`}
+          className={`absolute z-10 grid size-11 place-items-center rounded-full border border-white/60 text-white transition-colors hover:bg-white hover:text-ink ${control}`}
         >
           {paused ? <Play className="size-4" aria-hidden="true" /> : <Pause className="size-4" aria-hidden="true" />}
         </button>

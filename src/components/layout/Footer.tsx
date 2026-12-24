@@ -10,10 +10,10 @@ export function Footer() {
     </span>
   );
   return (
-    <footer className="border-t border-reel bg-night text-ivory">
-      <div className="mx-auto flex max-w-[1440px] flex-col gap-8 px-5 py-10 text-sm text-muted-dark sm:px-10 lg:flex-row lg:items-center lg:justify-between xl:px-18">
-        <div className="text-ivory">
-          <Logo dark small />
+    <footer className="border-t border-line bg-night text-white">
+      <div className="mx-auto flex max-w-[1440px] flex-col gap-8 px-5 py-10 text-sm text-muted sm:px-10 lg:flex-row lg:items-center lg:justify-between xl:px-18">
+        <div className="text-white">
+          <Logo small />
         </div>
         <address className="flex flex-col gap-2 not-italic sm:flex-row sm:flex-wrap sm:gap-x-3">
           <span>{site.address}</span>
@@ -31,7 +31,7 @@ export function Footer() {
             <Fragment key={name}>
               {i > 0 && " · "}
               {href ? (
-                <a href={href} target="_blank" rel="noopener noreferrer" className="hover:text-gold-pale">
+                <a href={href} target="_blank" rel="noopener noreferrer" className="hover:text-silver">
                   {name}
                 </a>
               ) : (

@@ -10,6 +10,16 @@ export type CategorySlug = "weddings" | "pre-wedding" | "baby-showers" | "matern
 
 export type GalleryPhoto = Photo & { category: CategorySlug };
 
+/** One function in a couple's journey, with the media found in its folder. */
+export type Chapter = {
+  slug: string;
+  title: string;
+  text: string;
+  photos: Photo[];
+  /** Silent clip and its opening frame. */
+  clip: { src: string; poster: string | null } | null;
+};
+
 export type Film = {
   title: string;
   video: string | null;

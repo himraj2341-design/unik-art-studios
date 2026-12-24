@@ -7,7 +7,7 @@ export function PhotographyHero({ photos }: { photos: Photo[] }) {
     <section className="shell relative grid items-center gap-16 overflow-hidden pt-32 pb-16 lg:min-h-[724px] lg:grid-cols-[1fr_1.05fr] lg:gap-8 lg:pt-40">
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute top-28 right-0 left-2 overflow-hidden font-display text-[clamp(8rem,16vw,14.5rem)] leading-none tracking-[0.04em] text-ink/5 select-none lg:top-[294px] lg:right-[400px] lg:left-[108px]"
+        className="pointer-events-none absolute top-28 right-0 left-2 overflow-hidden font-display text-[clamp(8rem,16vw,14.5rem)] leading-none tracking-[0.04em] text-white/6 select-none lg:top-[294px] lg:right-[400px] lg:left-[108px]"
       >
         PORTRAITS
       </span>
@@ -33,7 +33,7 @@ export function PhotographyHero({ photos }: { photos: Photo[] }) {
                 photo={photo}
                 sizes="(min-width: 1024px) 210px, 30vw"
                 hero
-                className={`text-ivory shadow-card ${i === 1 ? "aspect-[3/5] bg-mount-dark" : "aspect-[3/4] bg-mount-mid"}`}
+                className={`text-white shadow-card ${i === 1 ? "aspect-[3/5] bg-tint" : "aspect-[3/4] bg-tint"}`}
               />
             </FanOut>
           ))}

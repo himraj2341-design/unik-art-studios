@@ -7,3 +7,6 @@ export const categories: { slug: CategorySlug; title: string; placeholder: strin
   { slug: "maternity", title: "Maternity", placeholder: "Maternity photo" },
   { slug: "events", title: "Special Events", placeholder: "Event photo" },
 ];
+
+/** Photos on the Home page wall: five columns of three, less the title tile. */
+export const WALL_PHOTOS = 14;

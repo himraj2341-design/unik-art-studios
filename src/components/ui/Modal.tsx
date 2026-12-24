@@ -63,14 +63,14 @@ export function Modal({
       initial={{ opacity: 0 }}
       animate={{ opacity: closing ? 0 : 1 }}
       transition={{ duration: FADE }}
-      className="fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none overflow-hidden bg-night text-ivory"
+      className="fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none overflow-hidden bg-night text-white"
     >
       {children}
       <button
         type="button"
         onClick={close}
         aria-label="Close"
-        className="absolute top-3 right-3 z-10 grid size-12 place-items-center transition-colors hover:text-gold-pale sm:top-5 sm:right-5"
+        className="absolute top-3 right-3 z-10 grid size-12 place-items-center transition-colors hover:text-silver sm:top-5 sm:right-5"
       >
         <X className="size-7" strokeWidth={1.4} aria-hidden="true" />
       </button>

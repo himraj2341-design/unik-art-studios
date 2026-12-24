@@ -25,7 +25,7 @@ export default async function PhotographyPage() {
       <ClosingCall
         title={
           <>
-            Your day, <em className="text-gold-pale">kept.</em>
+            Your day, <em className="text-silver">kept.</em>
           </>
         }
         button="Check availability"

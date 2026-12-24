@@ -24,13 +24,13 @@ export function SelectedFrames({ photos }: { photos: Photo[] }) {
   const { scrollYProgress } = useScroll({ target: table, offset: ["start end", "start 15%"] });
   const mouse = useMedia("(min-width: 1024px) and (hover: hover) and (pointer: fine)");
   return (
-    <section className="overflow-clip bg-linen">
+    <section className="overflow-clip bg-paper text-ink">
       <div className="shell py-24 lg:py-32">
         <Reveal className="flex flex-wrap items-end justify-between gap-6">
           <h2 className="font-display text-[clamp(2.75rem,6vw,6rem)] leading-none">
             Selected <em>frames</em>
           </h2>
-          <Link href="/photography" className="link-line">
+          <Link href="/photography" className="link-line hover:text-ash">
             See all work
           </Link>
         </Reveal>
@@ -91,7 +91,7 @@ function Print({
           photo={photo}
           sizes="(min-width: 1024px) 30vw, 50vw"
           imageClassName="pointer-events-none"
-          className={`bg-sand-1 ${wide ? "aspect-[4/3]" : "aspect-[4/5]"}`}
+          className={`bg-tint ${wide ? "aspect-[4/3]" : "aspect-[4/5]"}`}
         />
         <figcaption className="px-1 pt-3 pb-2 font-display text-sm leading-snug italic lg:text-lg">{photo.alt}</figcaption>
       </motion.figure>

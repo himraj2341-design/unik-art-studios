@@ -19,7 +19,7 @@ export function Marquee() {
     offset.set(offset.get() - (delta / 1000) * (1.4 + boost));
   });
   return (
-    <div className="overflow-hidden bg-ink py-6 text-gold-pale lg:py-8">
+    <div className="overflow-hidden bg-white py-6 text-ink lg:py-8">
       <motion.div style={{ x, skewX }} className="flex w-max">
         {[0, 1].map((copy) => (
           <ul key={copy} aria-hidden={copy === 1} className="flex shrink-0">

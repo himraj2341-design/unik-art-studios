@@ -33,7 +33,7 @@ export function Process() {
           <li key={numeral}>
             <DrawnLine delay={i * 0.35} />
             <Reveal delay={0.2 + i * 0.35} className="pt-8">
-              <span aria-hidden="true" className="font-display text-[2.5rem] leading-none text-gold-deep italic">
+              <span aria-hidden="true" className="font-display text-[2.5rem] leading-none text-silver italic">
                 {numeral}
               </span>
               <h3 className="mt-5 font-sans text-xl font-medium">{title}</h3>

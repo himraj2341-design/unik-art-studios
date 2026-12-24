@@ -36,7 +36,7 @@ export default function ContactPage() {
             <ul className="mt-11 space-y-5 border-t border-line pt-8">
               {details.map(({ icon: Icon, value }, i) => (
                 <li key={i} className="flex items-center gap-5">
-                  <Icon className="size-5 text-gold-deep" strokeWidth={1.4} aria-hidden="true" />
+                  <Icon className="size-5 text-silver" strokeWidth={1.4} aria-hidden="true" />
                   {value}
                 </li>
               ))}
@@ -47,10 +47,10 @@ export default function ContactPage() {
           <EnquiryForm />
         </Enter>
       </section>
-      <section className="bg-ink text-ivory">
+      <section className="bg-coal">
         <Reveal className="shell flex flex-col items-center justify-center gap-8 py-18 sm:flex-row sm:gap-12">
           <h2 className="text-[2.5rem] italic">Prefer to chat?</h2>
-          <ButtonLink href={whatsappUrl()} variant="outline-gold">
+          <ButtonLink href={whatsappUrl()} variant="outline">
             Message on WhatsApp
           </ButtonLink>
         </Reveal>

@@ -35,7 +35,7 @@ export function Cursor() {
             animate={{ scale: 1 }}
             exit={{ scale: 0 }}
             transition={{ duration: 0.3 }}
-            className="absolute top-3 left-3 grid size-18 place-items-center rounded-full bg-gold text-[0.8125rem] font-medium text-ink"
+            className="absolute top-3 left-3 grid size-18 place-items-center rounded-full bg-white text-[0.8125rem] font-medium text-ink"
           >
             {label}
           </motion.span>

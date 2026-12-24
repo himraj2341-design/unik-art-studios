@@ -1,9 +1,10 @@
 import { existsSync } from "node:fs";
-import { readdir } from "node:fs/promises";
+import { readdir, stat } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
 import { categories } from "@/data/portfolio";
-import type { Film, GalleryPhoto, Photo } from "@/types/gallery";
+import { journey } from "@/data/journey";
+import type { Chapter, Film, GalleryPhoto, Photo } from "@/types/gallery";
 
 /*
  * Finds the studio's photos and videos in public/ when the site is built.
@@ -62,6 +63,31 @@ export async function getServicePhoto(slug: string, title: string): Promise<Phot
   const folder = "images/services";
   const file = (await list(folder, IMAGE)).find((name) => path.parse(name).name === slug);
   return file ? { ...(await readPhoto(folder, file)), alt: title } : placeholder(`${title} photo`);
+}
+
+/** The journey's chapters that have media, in order. An image named like the clip is its opening frame. */
+export async function getJourney(): Promise<Chapter[]> {
+  const chapters = await Promise.all(
+    journey.chapters.map(async (chapter) => {
+      const folder = `journey/${chapter.slug}`;
+      const [[video], images] = await Promise.all([list(folder, VIDEO), list(folder, IMAGE)]);
+      const poster = video && images.find((image) => path.parse(image).name === path.parse(video).name);
+      return {
+        ...chapter,
+        photos: await Promise.all(images.filter((image) => image !== poster).map((image) => readPhoto(folder, image))),
+        clip: video ? { src: url(folder, video), poster: poster ? url(folder, poster) : null } : null,
+      };
+    }),
+  );
+  return chapters.filter(({ photos, clip }) => photos.length > 0 || clip);
+}
+
+/** The photos that are not also in `others`, judged by file size, since copies often have different names. */
+export async function withoutCopies(photos: Photo[], others: Photo[]): Promise<Photo[]> {
+  const size = async ({ src }: Photo) => (src ? (await stat(path.join(PUBLIC, decodeURIComponent(src)))).size : 0);
+  const taken = new Set(await Promise.all(others.map(size)));
+  const sizes = await Promise.all(photos.map(size));
+  return photos.filter((_, i) => sizes[i] > 0 && !taken.has(sizes[i]));
 }
 
 const placeholderShapes = [

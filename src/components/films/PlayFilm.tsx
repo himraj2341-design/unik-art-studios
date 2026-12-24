@@ -8,7 +8,7 @@ import { ease } from "@/components/ui/Motion";
 import type { Film } from "@/types/gallery";
 
 /** Play button that opens the film in a full-screen viewer. The video loads only once it is pressed. */
-export function PlayFilm({ film, gold = false, large = false }: { film: Film; gold?: boolean; large?: boolean }) {
+export function PlayFilm({ film, large = false }: { film: Film; large?: boolean }) {
   const [pressed, setPressed] = useState(false);
   return (
     <>
@@ -16,7 +16,7 @@ export function PlayFilm({ film, gold = false, large = false }: { film: Film; go
         type="button"
         onClick={() => setPressed(true)}
         aria-label={`Play ${film.title}`}
-        className={`grid place-items-center rounded-full border-2 bg-ink/80 transition duration-300 after:absolute after:inset-0 hover:bg-gold hover:text-ink ${gold ? "border-gold-pale" : "border-ivory"} ${large ? "size-20 sm:size-24" : "size-16 sm:size-[76px]"}`}
+        className={`grid place-items-center rounded-full border-2 bg-ink/80 transition duration-300 after:absolute after:inset-0 hover:bg-white hover:text-ink border-white ${large ? "size-20 sm:size-24" : "size-16 sm:size-[76px]"}`}
       >
         <Play fill="currentColor" className="ml-1 size-5" aria-hidden="true" />
       </button>

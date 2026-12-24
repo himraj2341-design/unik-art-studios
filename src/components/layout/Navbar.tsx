@@ -28,10 +28,6 @@ export function Navbar() {
   const [open, setOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
 
-  const overFilm = pathname === "/" && !scrolled && !open;
-  const dark = pathname === "/films" || overFilm;
-  const accent = dark ? "text-gold-pale" : "text-gold-deep";
-  const surface = pathname === "/films" ? "bg-night" : "bg-ivory";
 
   useEffect(() => {
     if (!open) return;
@@ -45,15 +41,15 @@ export function Navbar() {
   }, [open]);
 
   return (
-    <header className={`fixed inset-x-0 top-0 z-40 transition-colors duration-500 ${dark ? "text-ivory" : ""}`}>
+    <header className="fixed inset-x-0 top-0 z-40">
       <div
         aria-hidden="true"
-        className={`absolute inset-0 border-b transition-opacity duration-500 ${surface} ${dark ? "border-reel" : "border-line"} ${scrolled || open ? "opacity-100" : "opacity-0"}`}
+        className={`absolute inset-0 border-b transition-opacity duration-500 border-line bg-night ${scrolled || open ? "opacity-100" : "opacity-0"}`}
       />
       <div
         className={`relative mx-auto flex max-w-[1440px] items-center justify-between gap-6 px-5 transition-[padding] duration-500 sm:px-10 xl:px-18 ${scrolled ? "py-3" : "py-5 lg:py-7"}`}
       >
-        <Logo dark={dark} />
+        <Logo />
         <nav aria-label="Main" className="hidden items-center gap-7 text-[0.9375rem] lg:flex">
           {navLinks.map(({ href, label }) => {
             const active = href === pathname;
@@ -62,7 +58,7 @@ export function Navbar() {
                 key={href}
                 href={href}
                 aria-current={active ? "page" : undefined}
-                className={`relative py-2 transition-colors ${active ? accent : dark ? "hover:text-gold-pale" : "hover:text-gold-deep"}`}
+                className={`relative py-2 transition-colors ${active ? "" : "text-silver hover:text-white"}`}
               >
                 {label}
                 {active && (
@@ -75,10 +71,10 @@ export function Navbar() {
               </Link>
             );
           })}
-          <InstagramLink className={`grid size-11 place-items-center transition-colors ${dark ? "hover:text-gold-pale" : "hover:text-gold-deep"}`} />
+          <InstagramLink className="grid size-11 place-items-center text-silver transition-colors hover:text-white" />
         </nav>
         <div className="hidden lg:block">
-          <ButtonLink href="/contact" variant="gold">
+          <ButtonLink href="/contact" variant="solid">
             Get in touch
           </ButtonLink>
         </div>
@@ -104,7 +100,7 @@ export function Navbar() {
             animate={{ clipPath: "inset(0% 0% 0% 0%)" }}
             exit={{ clipPath: "inset(0% 0% 100% 0%)" }}
             transition={{ duration: 0.5, ease }}
-            className={`absolute inset-x-0 top-full h-[calc(100dvh-100%)] overflow-y-auto px-5 py-8 sm:px-10 lg:hidden ${surface}`}
+            className="absolute inset-x-0 top-full h-[calc(100dvh-100%)] overflow-y-auto bg-night px-5 py-8 sm:px-10 lg:hidden"
           >
             <ul>
               {navLinks.map(({ href, label }, i) => (
@@ -118,7 +114,7 @@ export function Navbar() {
                     href={href}
                     onClick={() => setOpen(false)}
                     aria-current={href === pathname ? "page" : undefined}
-                    className={`block py-3 font-display text-4xl ${href === pathname ? `italic ${accent}` : ""}`}
+                    className={`block py-3 font-display text-4xl ${href === pathname ? "italic" : ""}`}
                   >
                     {label}
                   </Link>

@@ -20,6 +20,9 @@ Drop files into these folders. No code changes are needed: refresh the page whil
 | `public/images/photography-hero` | Portfolio page, top collage (portrait) | 3 |
 | `public/images/story` | Portfolio page, featured couple | 3 |
 | `public/images/selected` | Home, Selected frames (scattered prints) | 6 |
+| `public/journey/<function>` | Home, the couple's journey: `01-haldi`, `02-engagement`, `03-sangeet`, `04-getting-ready`, `05-wedding`. A function stays hidden while its folder is empty | 3 or more, plus one silent `film.mp4` with `film.jpg` as its opening frame |
+| `public/journey/couple` | Home, behind the couple's names and the end of the journey | `film.mp4`, `film.jpg`, `together.jpg` |
+| `public/images/couples` | Home, The couples; names and links are in `src/data/couples.ts` | 4 |
 | `public/images/studio` | Home, Behind the scenes (hidden while empty) | up to 4 |
 | `public/images/reels` | Films page, reel covers (vertical); links are `reelLinks` in `src/lib/site.ts` | 3 |
 | `public/videos/showreel` | Films page, top | 1 |
@@ -29,6 +32,7 @@ Drop files into these folders. No code changes are needed: refresh the page whil
 - **Names become captions.** `02-bride-at-haldi.jpg` shows as "Bride at haldi". A number in front sets the order.
 - **Services** are matched by name: `wedding-photography`, `wedding-cinematography`, `pre-wedding-photography`,
   `baby-shower-photography`, `maternity-photography`, `event-photography`, `candid-photography`, `cinematic-highlight-films`.
+- **The journey:** the names and the words for each function are in `src/data/journey.ts`. Use one couple all the way through. In each group of three photos, the first should be portrait and the next two landscape.
 - **Moving previews:** cut 5 to 12 silent seconds from a film, keep it under about 2 MB, and save it in `public/videos/previews` with exactly the same file name as the film.
 - **Video posters:** put a photo with the same name next to the video, such as `aisha-kabir.mp4` and `aisha-kabir.jpg`.
 - Full-size originals are in `media-originals`, which is not part of the website. The files in `public` are smaller copies.
