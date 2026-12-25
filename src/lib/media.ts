@@ -3,7 +3,7 @@ import { readdir, stat } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
 import { categories } from "@/data/portfolio";
-import { journey } from "@/data/journey";
+import { functions } from "@/data/functions";
 import type { Chapter, Film, GalleryPhoto, Photo } from "@/types/gallery";
 
 /*
@@ -65,11 +65,11 @@ export async function getServicePhoto(slug: string, title: string): Promise<Phot
   return file ? { ...(await readPhoto(folder, file)), alt: title } : placeholder(`${title} photo`);
 }
 
-/** The journey's chapters that have media, in order. An image named like the clip is its opening frame. */
-export async function getJourney(): Promise<Chapter[]> {
+/** The functions that have media, in order. An image named like the clip is its opening frame. */
+export async function getFunctions(): Promise<Chapter[]> {
   const chapters = await Promise.all(
-    journey.chapters.map(async (chapter) => {
-      const folder = `journey/${chapter.slug}`;
+    functions.map(async (chapter) => {
+      const folder = `functions/${chapter.slug}`;
       const [[video], images] = await Promise.all([list(folder, VIDEO), list(folder, IMAGE)]);
       const poster = video && images.find((image) => path.parse(image).name === path.parse(video).name);
       return {

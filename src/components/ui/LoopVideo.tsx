@@ -10,12 +10,15 @@ import { useMedia } from "./Motion";
  */
 export function LoopVideo({
   src,
+  tall,
   poster,
   play,
   className = "",
   control = "",
 }: {
   src: string;
+  /** Version framed for upright screens, so phones get full sharpness without the hidden sides. */
+  tall?: string;
   poster?: string;
   play: "view" | "hover";
   className?: string;
@@ -57,7 +60,6 @@ export function LoopVideo({
     <>
       <video
         ref={ref}
-        src={src}
         poster={poster}
         muted
         loop
@@ -68,7 +70,10 @@ export function LoopVideo({
         onPlaying={() => setRunning(true)}
         onPause={() => setRunning(false)}
         className={`absolute inset-0 size-full object-cover transition-opacity duration-700 ${poster || running ? "" : "opacity-0"} ${className}`}
-      />
+      >
+        {tall && <source src={tall} media="(max-aspect-ratio: 3/4)" type="video/mp4" />}
+        <source src={src} type="video/mp4" />
+      </video>
       {control && !still && (
         <button
           type="button"

@@ -16,7 +16,7 @@ export function Gallery({ photos }: { photos: GalleryPhoto[] }) {
   const available = new Set(photos.map((photo) => photo.category));
 
   return (
-    <section className="shell pt-6 pb-24 lg:pb-32">
+    <section id="gallery" className="shell scroll-mt-20 pt-20 pb-24 lg:pt-28 lg:pb-32">
       <div className="flex flex-col justify-between gap-8 xl:flex-row xl:items-center">
         <h2 className="heading">
           Browse by <em>occasion</em>

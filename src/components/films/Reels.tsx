@@ -15,7 +15,7 @@ export function Reels({ covers }: { covers: Photo[] }) {
             Made to be <em className="block">shared</em>
           </h2>
           <p className="mt-6 mb-7 leading-[1.7] text-muted">
-            Short vertical edits of your haldi, sangeet, pre-wedding or baby shower, ready within {site.reelDays} days.
+            Short vertical edits of your haldi, sangeet, pre-wedding or baby shower{site.reelDays && `, ready within ${site.reelDays} days`}.
           </p>
           <ButtonLink href={site.social.Instagram} variant="outline">Follow @{site.instagramHandle}</ButtonLink>
         </Reveal>

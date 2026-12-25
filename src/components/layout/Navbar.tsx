@@ -8,8 +8,8 @@ import { useEffect, useRef, useState } from "react";
 import { ButtonLink } from "@/components/ui/Button";
 import { Logo } from "@/components/ui/Logo";
 import { ease } from "@/components/ui/Motion";
-import { InstagramIcon } from "@/components/ui/InstagramIcon";
-import { navLinks, site } from "@/lib/site";
+import { SocialLinks } from "@/components/ui/SocialLinks";
+import { navLinks } from "@/lib/site";
 
 function useScrolled() {
   const [scrolled, setScrolled] = useState(false);
@@ -50,7 +50,7 @@ export function Navbar() {
         className={`relative mx-auto flex max-w-[1440px] items-center justify-between gap-6 px-5 transition-[padding] duration-500 sm:px-10 xl:px-18 ${scrolled ? "py-3" : "py-5 lg:py-7"}`}
       >
         <Logo />
-        <nav aria-label="Main" className="hidden items-center gap-7 text-[0.9375rem] lg:flex">
+        <nav aria-label="Main" className="hidden items-center gap-4 text-[0.9375rem] lg:flex xl:gap-7">
           {navLinks.map(({ href, label }) => {
             const active = href === pathname;
             return (
@@ -71,9 +71,9 @@ export function Navbar() {
               </Link>
             );
           })}
-          <InstagramLink className="grid size-11 place-items-center text-silver transition-colors hover:text-white" />
+          <SocialLinks className="max-xl:-mx-2" linkClassName="text-silver hover:text-white max-xl:w-8" />
         </nav>
-        <div className="hidden lg:block">
+        <div className="hidden whitespace-nowrap lg:block">
           <ButtonLink href="/contact" variant="solid">
             Get in touch
           </ButtonLink>
@@ -121,25 +121,10 @@ export function Navbar() {
                 </motion.li>
               ))}
             </ul>
-            <InstagramLink className="mt-6 -ml-2 grid size-12 place-items-center" />
+            <SocialLinks className="mt-6 -ml-2 gap-2" />
           </motion.nav>
         )}
       </AnimatePresence>
     </header>
-  );
-}
-
-function InstagramLink({ className }: { className: string }) {
-  if (!site.social.Instagram) return null;
-  return (
-    <a
-      href={site.social.Instagram}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="Instagram (opens in a new tab)"
-      className={className}
-    >
-      <InstagramIcon />
-    </a>
   );
 }

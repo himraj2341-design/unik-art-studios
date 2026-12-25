@@ -6,11 +6,11 @@ export type Photo = {
   height: number;
 };
 
-export type CategorySlug = "weddings" | "pre-wedding" | "baby-showers" | "maternity" | "events";
+export type CategorySlug = "weddings" | "pre-wedding" | "baby-showers" | "maternity" | "events" | "portraits";
 
 export type GalleryPhoto = Photo & { category: CategorySlug };
 
-/** One function in a couple's journey, with the media found in its folder. */
+/** One function the studio covers, with the media found in its folder. */
 export type Chapter = {
   slug: string;
   title: string;

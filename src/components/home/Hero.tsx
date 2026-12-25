@@ -39,7 +39,7 @@ export function Hero() {
         </motion.p>
         <div className="relative flex h-[calc(100%+(var(--fh)-100%)*var(--p))] w-[calc(100%+(var(--fw)-100%)*var(--p))] rotate-[calc(-4deg*var(--p))] flex-col overflow-hidden bg-tint p-[calc(20px*var(--p))] pb-0 shadow-lift">
           <div className="relative min-h-0 flex-1 overflow-hidden bg-night">
-            <LoopVideo src="/videos/previews/hero.mp4" poster="/videos/previews/hero.jpg" play="view" control="right-4 bottom-4 sm:right-8 sm:bottom-8" />
+            <LoopVideo src="/videos/previews/hero.mp4" tall="/videos/previews/hero-tall.mp4" poster="/videos/previews/hero.jpg" play="view" control="right-4 bottom-4 sm:right-8 sm:bottom-8" />
             <div className="absolute inset-0 bg-linear-to-t from-night/85 via-night/35 to-night/50 opacity-[calc(1-var(--p))]" />
           </div>
           <p

@@ -1,7 +1,8 @@
 import { Fragment } from "react";
 import { ContactLink } from "@/components/ui/ContactLink";
 import { Logo } from "@/components/ui/Logo";
-import { site } from "@/lib/site";
+import { SocialLinks } from "@/components/ui/SocialLinks";
+import { isPlaceholder, site } from "@/lib/site";
 
 export function Footer() {
   const dot = (
@@ -16,8 +17,12 @@ export function Footer() {
           <Logo small />
         </div>
         <address className="flex flex-col gap-2 not-italic sm:flex-row sm:flex-wrap sm:gap-x-3">
-          <span>{site.address}</span>
-          {dot}
+          {!isPlaceholder(site.address) && (
+            <>
+              <span>{site.address}</span>
+              {dot}
+            </>
+          )}
           {site.phones.map((phone) => (
             <Fragment key={phone}>
               <ContactLink kind="tel" value={phone} />
@@ -26,20 +31,7 @@ export function Footer() {
           ))}
           <ContactLink kind="mailto" value={site.email} />
         </address>
-        <p>
-          {Object.entries(site.social).map(([name, href], i) => (
-            <Fragment key={name}>
-              {i > 0 && " · "}
-              {href ? (
-                <a href={href} target="_blank" rel="noopener noreferrer" className="hover:text-silver">
-                  {name}
-                </a>
-              ) : (
-                name
-              )}
-            </Fragment>
-          ))}
-        </p>
+        <SocialLinks className="-ml-3 lg:-mr-3" linkClassName="hover:text-white" />
       </div>
     </footer>
   );

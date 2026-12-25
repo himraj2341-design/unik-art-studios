@@ -1,3 +1,4 @@
+import { ButtonLink } from "@/components/ui/Button";
 import { Enter, FanOut, HeadlineLines } from "@/components/ui/Motion";
 import { PhotoFrame } from "@/components/ui/PhotoFrame";
 import type { Photo } from "@/types/gallery";
@@ -23,6 +24,10 @@ export function PhotographyHero({ photos }: { photos: Photo[] }) {
             Candid, editorial and traditional photography — edited by hand and delivered as an online gallery and a
             printed album.
           </p>
+          <div className="mt-9 flex flex-wrap gap-4">
+            <ButtonLink href="#functions" variant="solid">Every function</ButtonLink>
+            <ButtonLink href="#gallery" variant="outline">Open the gallery</ButtonLink>
+          </div>
         </Enter>
       </div>
       <Enter delay={0.25} rotate={-3} className="relative mx-auto w-[92%] max-w-[680px] lg:w-full">

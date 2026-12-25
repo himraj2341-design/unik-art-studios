@@ -1,11 +1,12 @@
 import { Mail, MapPin, Phone } from "lucide-react";
 import type { Metadata } from "next";
 import { EnquiryForm } from "@/components/contact/EnquiryForm";
+import { StudioMap } from "@/components/contact/StudioMap";
 import { ButtonLink } from "@/components/ui/Button";
 import { ContactLink } from "@/components/ui/ContactLink";
 import { Enter, HeadlineLines, Reveal } from "@/components/ui/Motion";
 import { pageMetadata } from "@/lib/metadata";
-import { site, whatsappUrl } from "@/lib/site";
+import { isPlaceholder, site, whatsappUrl } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata(
   "Contact",
@@ -15,7 +16,7 @@ export const metadata: Metadata = pageMetadata(
 const details = [
   ...site.phones.map((phone) => ({ icon: Phone, value: <ContactLink kind="tel" value={phone} /> })),
   { icon: Mail, value: <ContactLink kind="mailto" value={site.email} /> },
-  { icon: MapPin, value: site.address },
+  ...(isPlaceholder(site.address) ? [] : [{ icon: MapPin, value: site.address }]),
 ];
 
 export default function ContactPage() {
@@ -47,6 +48,7 @@ export default function ContactPage() {
           <EnquiryForm />
         </Enter>
       </section>
+      <StudioMap />
       <section className="bg-coal">
         <Reveal className="shell flex flex-col items-center justify-center gap-8 py-18 sm:flex-row sm:gap-12">
           <h2 className="text-[2.5rem] italic">Prefer to chat?</h2>

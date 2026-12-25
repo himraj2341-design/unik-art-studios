@@ -15,7 +15,7 @@ const steps = [
   {
     numeral: "iii.",
     title: "You relive it",
-    text: `Reels within ${site.reelDays} days, then the edited gallery, album and full film within ${site.deliveryWeeks} weeks.`,
+    text: `Reels ${site.reelDays ? `within ${site.reelDays} days` : "first"}, then the edited gallery, album and full film${site.deliveryWeeks ? ` within ${site.deliveryWeeks} weeks` : ""}.`,
   },
 ];
 

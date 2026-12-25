@@ -6,32 +6,29 @@ export const site = {
   name: "Unik Art Studios",
   description:
     "Photography and cinematic films for weddings, pre-wedding shoots, baby showers, maternity and family celebrations.",
-  sinceYear: "[YEAR]",
+  sinceYear: "2020",
   phones: ["+91 79854 70361", "+91 79854 72016"],
   /** Digits only with country code. Turns on WhatsApp for the form and the contact page. */
   whatsapp: "917985470361" as string | null,
-  email: "[EMAIL]",
-  address: "[STUDIO ADDRESS, CITY]",
+  email: "info@unikartstudio.com",
+  address: "F7QP+V6R, Kanpur, Uttar Pradesh",
+  /** The studio on Google Maps: `embed` is drawn on the Contact page, `link` starts directions. No map shows while null. */
+  map: {
+    embed: "https://www.google.com/maps?q=26.4897289,80.2855301&z=17&hl=en&output=embed",
+    link: "https://www.google.com/maps/dir/?api=1&destination=26.4897289,80.2855301",
+  } as { embed: string; link: string } | null,
   instagramHandle: "unikartstudios",
   /** Full profile links. */
   social: {
     Instagram: "https://www.instagram.com/unikartstudios" as string | null,
-    YouTube: null as string | null,
-    Facebook: null as string | null,
+    YouTube: "https://www.youtube.com/@unik_art_studios" as string | null,
+    Facebook: "https://www.facebook.com/share/1dr4wAgrTV/" as string | null,
   },
   /** Where each reel cover on the Films page leads, in order. Covers without a link open the Instagram reels tab. */
-  reelLinks: ["https://www.instagram.com/unikartstudios/reel/Df5vfIgPXrB/"],
-  reelDays: "[X]",
-  deliveryWeeks: "[X]",
-};
-
-/** The couple featured on the Photography page. */
-export const story = {
-  first: "Shivani",
-  second: "Gaurav",
-  /** City and month, e.g. "Jaipur · February 2026". Hidden while empty. */
-  place: "",
-  text: "An evening wedding in red and ivory. Shivani walked in under a canopy of flowers, the dancing went on beneath the lights, and there was still time for a quiet minute together under the trees.",
+  reelLinks: [] as string[],
+  /** Delivery times, e.g. "7" and "6". The site leaves them out while null. */
+  reelDays: null as string | null,
+  deliveryWeeks: null as string | null,
 };
 
 export const navLinks = [

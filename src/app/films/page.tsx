@@ -16,7 +16,7 @@ export const metadata: Metadata = pageMetadata(
   "Cinematic wedding films, highlight films and short vertical reels for haldi, sangeet, pre-wedding and baby showers.",
 );
 
-const emptyFilm: Film = { title: "[Name] & [Name]", video: null, poster: null };
+const emptyFilm: Film = { title: "Wedding film", video: null, poster: null };
 
 export default async function FilmsPage() {
   const [[showreel], films, covers] = await Promise.all([
@@ -60,7 +60,7 @@ export default async function FilmsPage() {
         />
         <ul className="mt-13 grid gap-6 lg:grid-cols-2 lg:gap-8">
           {(films.length ? films : [emptyFilm, emptyFilm]).map((film, i) => (
-            <li key={i}>
+            <li key={i} className="lg:last:odd:col-span-2">
               <ImageReveal delay={(i % 2) * 0.15}>
                 <FilmCard film={film} className="aspect-[4/3] bg-tint sm:aspect-video" />
               </ImageReveal>
