@@ -126,10 +126,27 @@ const layouts = [
   { span: "col-span-6 sm:col-span-8", ratio: "aspect-[3/2]", drift: 14, sizes: "(min-width: 1024px) 680px, 100vw" },
 ];
 
-/** Upright photos keep their shape where the pattern would crop them to a landscape. Very tall ones always do. */
-function layoutFor({ width, height }: Photo, i: number) {
-  const layout = layouts[i % layouts.length];
+const starts = ["", "sm:col-start-7", "sm:col-start-3"];
+
+/**
+ * Upright photos keep their shape where the pattern would crop them to a landscape. Very tall ones always do.
+ * Three upright photos in one group stand side by side.
+ */
+function layoutFor(photos: Photo[], i: number) {
+  const { width, height } = photos[i];
+  const layout = { ...layouts[i % 3], start: starts[i % 3] };
   const tall = height / width;
+  const group = photos.slice(i - (i % 3), i - (i % 3) + 3);
+  if (group.length === 3 && group.every((photo) => photo.height / photo.width > 1.3)) {
+    const last = i % 3 === 2;
+    return {
+      span: `${last ? "col-span-6" : "col-span-3"} sm:col-span-4`,
+      start: "",
+      ratio: last ? "aspect-[4/5] sm:aspect-[2/3]" : "aspect-[2/3]",
+      drift: 14,
+      sizes: `(min-width: 1024px) 340px, (min-width: 640px) 33vw, ${last ? "100vw" : "50vw"}`,
+    };
+  }
   const ratio = tall > 1.65 ? "aspect-[9/16]" : tall > 1.3 ? "aspect-[2/3]" : "aspect-[4/5]";
   if (tall > 1.65 && i % 3 === 0) return { ...layout, ratio };
   if (tall < 1.1 || i % 3 === 0) return layout;
@@ -164,9 +181,9 @@ function ChapterPanel({ chapter: { slug, title, text, photos, clip, films }, fli
         </Reveal>
         <ul className={`col-span-full grid grid-cols-6 gap-3 sm:mt-6 sm:grid-cols-12 sm:gap-6 ${flip ? "sm:order-3 sm:[direction:rtl]" : ""}`}>
           {photos.map((photo, i) => {
-            const { span, ratio, drift, sizes } = layoutFor(photo, i);
+            const { span, start, ratio, drift, sizes } = layoutFor(photos, i);
             return (
-              <li key={photo.src} className={`${span} ${i % 3 === 1 ? "sm:col-start-7" : ""} ${i % 3 === 2 ? "sm:col-start-3" : ""}`}>
+              <li key={photo.src} className={`${span} ${start}`}>
                 <Drift distance={drift}>
                   <ImageReveal delay={(i % 3) * 0.1}>
                     <Bloom>

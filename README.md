@@ -10,7 +10,7 @@ npm run build              # production build
 
 ## Adding photos and videos
 
-Drop files into these folders. No code changes are needed: refresh the page while developing, or rebuild for the live site.
+Drop files into these folders. If one is missing (such as `baby-showers`, `studio` or `highlights`), create it with that name. No code changes are needed: refresh the page while developing, or rebuild for the live site.
 
 | Folder | Where it shows | How many |
 |---|---|---|
