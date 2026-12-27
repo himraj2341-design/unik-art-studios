@@ -21,6 +21,7 @@ Drop files into these folders. No code changes are needed: refresh the page whil
 | `public/images/selected` | Home, Selected frames (scattered prints) | 6 |
 | `public/functions/<function>` | Portfolio page, every function: `01-haldi`, `02-mehndi`, `03-engagement`, `04-sangeet`, `05-wedding`, `06-pre-wedding`, `07-maternity`, `08-birthday`, `09-portraits`. A function stays hidden while its folder is empty | 3 or more, plus one silent `film.mp4` with `film.jpg` as its opening frame |
 | `public/functions/opening` | Portfolio page, behind the opening words and the end of that section | `film.mp4`, `film.jpg`, `together.jpg` |
+| `public/images/contact` | Contact page, collage | 5 |
 | `public/images/studio` | Home, Behind the scenes (hidden while empty) | up to 4 |
 | `public/images/reels` | Films page, reel covers (vertical); links are `reelLinks` in `src/lib/site.ts` | 3 |
 | `public/videos/showreel` | Films page, top | 1 |
@@ -30,7 +31,7 @@ Drop files into these folders. No code changes are needed: refresh the page whil
 - **Names become captions.** `02-bride-at-haldi.jpg` shows as "Bride at haldi". A number in front sets the order.
 - **Services** are matched by name: `wedding-photography`, `wedding-cinematography`, `pre-wedding-photography`,
   `baby-shower-photography`, `maternity-photography`, `event-photography`, `candid-photography`, `cinematic-highlight-films`.
-- **Functions:** the words for each one are in `src/data/functions.ts`. In each group of three photos, the first should be portrait and the next two landscape.
+- **Functions:** the words for each one are in `src/data/functions.ts`. In each group of three photos, the first should be portrait and the next two landscape. Any other video in the folder is a whole film with a play button, such as `wedding-teaser.mp4`: add `wedding-teaser.jpg` beside it as the poster and a short `wedding-teaser.mp4` in `public/videos/previews`.
 - **Moving previews:** cut 5 to 12 silent seconds from a film at its full resolution, without black bars, and save it in `public/videos/previews` with exactly the same file name as the film.
 - **Video posters:** put a photo with the same name next to the video, such as `aisha-kabir.mp4` and `aisha-kabir.jpg`.
 - Full-size originals are in `media-originals`, which is not part of the website. Photos in `public` are copies of up to 2560px, compressed without visible loss.
@@ -45,8 +46,8 @@ Prices and inclusions on the Packages page are in `src/data/packages.ts`.
 
 Edit `src/lib/site.ts`. Text in `[BRACKETS]` is a placeholder and shows on the site until replaced.
 
-The enquiry form checks the answers but has no server behind it. Until `whatsapp` is set in that file, it tells
-visitors that nothing was sent. Once set, it opens WhatsApp with the enquiry filled in.
+The Contact page has no form, because the site has no server. Visitors use WhatsApp, phone or email instead, and the
+WhatsApp button appears once `whatsapp` is set in that file.
 
 Set `NEXT_PUBLIC_SITE_URL` to the real domain when deploying so shared links show the preview image.
 

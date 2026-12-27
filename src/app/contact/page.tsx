@@ -1,28 +1,32 @@
-import { Mail, MapPin, Phone } from "lucide-react";
+import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import type { Metadata } from "next";
-import { EnquiryForm } from "@/components/contact/EnquiryForm";
+import { ContactCollage } from "@/components/contact/ContactCollage";
 import { StudioMap } from "@/components/contact/StudioMap";
 import { ButtonLink } from "@/components/ui/Button";
 import { ContactLink } from "@/components/ui/ContactLink";
-import { Enter, HeadlineLines, Reveal } from "@/components/ui/Motion";
+import { Enter, HeadlineLines } from "@/components/ui/Motion";
+import { getPhotoSet } from "@/lib/media";
 import { pageMetadata } from "@/lib/metadata";
 import { isPlaceholder, site, whatsappUrl } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata(
   "Contact",
-  "Share your date, city and occasion to check availability and packages.",
+  "Chat on WhatsApp, call or email the studio to check availability and packages.",
 );
 
+const whatsapp = whatsappUrl(`Hello ${site.name}, I'd like to check availability.`);
+
 const details = [
-  ...site.phones.map((phone) => ({ icon: Phone, value: <ContactLink kind="tel" value={phone} /> })),
-  { icon: Mail, value: <ContactLink kind="mailto" value={site.email} /> },
-  ...(isPlaceholder(site.address) ? [] : [{ icon: MapPin, value: site.address }]),
+  { icon: Phone, label: "Call us", values: site.phones.map((phone) => <ContactLink key={phone} kind="tel" value={phone} />) },
+  { icon: Mail, label: "Email us", values: [<ContactLink key="email" kind="mailto" value={site.email} />] },
+  ...(isPlaceholder(site.address) ? [] : [{ icon: MapPin, label: "Visit us", values: [<span key="address">{site.address}</span>] }]),
 ];
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const photos = await getPhotoSet("contact", ["Photo", "Photo", "Photo", "Photo", "Photo"]);
   return (
     <main>
-      <section className="shell grid items-start gap-14 pt-32 pb-16 lg:grid-cols-[1fr_1.35fr] lg:gap-18 lg:pt-50 lg:pb-30">
+      <section className="shell grid items-center gap-14 pt-32 pb-20 lg:grid-cols-[1fr_1.2fr] lg:gap-18 lg:pt-44 lg:pb-30">
         <div>
           <Enter>
             <p className="eyebrow">Say hello</p>
@@ -31,32 +35,32 @@ export default function ContactPage() {
             <HeadlineLines lines={["Let’s tell", <em key="story">your story.</em>]} />
           </h1>
           <Enter delay={0.45}>
-            <p className="mt-7 max-w-[400px] text-[1.0625rem] leading-[1.7] text-muted">
-              Share a few details and we&apos;ll send availability and packages within a day.
+            <p className="mt-7 max-w-[440px] text-[1.0625rem] leading-[1.7] text-muted">
+              Chat with us on WhatsApp, call or send an email. Tell us your date, city and occasion, and we&apos;ll reply
+              with availability and packages.
             </p>
-            <ul className="mt-11 space-y-5 border-t border-line pt-8">
-              {details.map(({ icon: Icon, value }, i) => (
-                <li key={i} className="flex items-center gap-5">
-                  <Icon className="size-5 text-silver" strokeWidth={1.4} aria-hidden="true" />
-                  {value}
-                </li>
+            {whatsapp && (
+              <div className="mt-9">
+                <ButtonLink href={whatsapp} variant="solid">
+                  <MessageCircle className="mr-3 size-5" strokeWidth={1.6} aria-hidden="true" />
+                  Chat on WhatsApp
+                </ButtonLink>
+              </div>
+            )}
+            <dl className="mt-11 space-y-7 border-t border-line pt-9">
+              {details.map(({ icon: Icon, label, values }) => (
+                <div key={label} className="grid grid-cols-[auto_1fr] gap-x-5">
+                  <Icon className="row-span-2 mt-1 size-5 text-silver" strokeWidth={1.4} aria-hidden="true" />
+                  <dt className="text-sm text-muted">{label}</dt>
+                  <dd className="mt-1 flex flex-wrap gap-x-6 gap-y-2 text-lg leading-snug">{values}</dd>
+                </div>
               ))}
-            </ul>
+            </dl>
           </Enter>
         </div>
-        <Enter delay={0.25}>
-          <EnquiryForm />
-        </Enter>
+        <ContactCollage photos={photos} />
       </section>
       <StudioMap />
-      <section className="bg-coal">
-        <Reveal className="shell flex flex-col items-center justify-center gap-8 py-18 sm:flex-row sm:gap-12">
-          <h2 className="text-[2.5rem] italic">Prefer to chat?</h2>
-          <ButtonLink href={whatsappUrl()} variant="outline">
-            Message on WhatsApp
-          </ButtonLink>
-        </Reveal>
-      </section>
     </main>
   );
 }

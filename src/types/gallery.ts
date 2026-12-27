@@ -18,6 +18,8 @@ export type Chapter = {
   photos: Photo[];
   /** Silent clip and its opening frame. */
   clip: { src: string; poster: string | null } | null;
+  /** Whole films to press play on, shown after the photos. */
+  films: Film[];
 };
 
 export type Film = {

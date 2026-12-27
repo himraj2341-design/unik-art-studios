@@ -35,7 +35,7 @@ export function Intro() {
         </svg>
         <p className="intro-name">
           {words.map((word) => (
-            <span key={word} className={word === "Studios" ? "text-silver italic" : ""}>
+            <span key={word}>
               {[...word].map((char, i) => (
                 <span key={i} style={{ animationDelay: `${1.25 + letter++ * 0.035}s` }}>
                   {char}

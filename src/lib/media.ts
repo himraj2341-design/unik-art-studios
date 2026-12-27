@@ -65,21 +65,26 @@ export async function getServicePhoto(slug: string, title: string): Promise<Phot
   return file ? { ...(await readPhoto(folder, file)), alt: title } : placeholder(`${title} photo`);
 }
 
-/** The functions that have media, in order. An image named like the clip is its opening frame. */
+/**
+ * The functions that have media, in order. In each folder film.mp4 is the silent banner clip and any other video
+ * is a whole film. An image named like a video is its opening frame, and the rest are the photos.
+ */
 export async function getFunctions(): Promise<Chapter[]> {
   const chapters = await Promise.all(
     functions.map(async (chapter) => {
       const folder = `functions/${chapter.slug}`;
-      const [[video], images] = await Promise.all([list(folder, VIDEO), list(folder, IMAGE)]);
-      const poster = video && images.find((image) => path.parse(image).name === path.parse(video).name);
+      const [films, images] = await Promise.all([filmsIn(folder), list(folder, IMAGE)]);
+      const banner = films.find(({ video }) => video?.endsWith("/film.mp4"));
+      const posters = new Set(films.map(({ poster }) => poster));
       return {
         ...chapter,
-        photos: await Promise.all(images.filter((image) => image !== poster).map((image) => readPhoto(folder, image))),
-        clip: video ? { src: url(folder, video), poster: poster ? url(folder, poster) : null } : null,
+        photos: await Promise.all(images.filter((image) => !posters.has(url(folder, image))).map((image) => readPhoto(folder, image))),
+        clip: banner?.video ? { src: banner.video, poster: banner.poster } : null,
+        films: films.filter((film) => film !== banner),
       };
     }),
   );
-  return chapters.filter(({ photos, clip }) => photos.length > 0 || clip);
+  return chapters.filter(({ photos, clip, films }) => photos.length > 0 || clip || films.length > 0);
 }
 
 /** The photos that are not also in `others`, judged by file size, since copies often have different names. */
@@ -114,8 +119,7 @@ export async function getPortfolio(): Promise<GalleryPhoto[]> {
  * Videos in a folder. A photo with the same file name is used as the poster,
  * and a clip with the same file name in videos/previews as the moving preview.
  */
-export async function getFilms(name: string): Promise<Film[]> {
-  const folder = `videos/${name}`;
+async function filmsIn(folder: string): Promise<Film[]> {
   const [videos, images, previews] = await Promise.all([
     list(folder, VIDEO),
     list(folder, IMAGE),
@@ -131,6 +135,8 @@ export async function getFilms(name: string): Promise<Film[]> {
     };
   });
 }
+
+export const getFilms = (name: string) => filmsIn(`videos/${name}`);
 
 export async function getAllFilms(): Promise<Film[]> {
   const groups = await Promise.all(["weddings", "highlights", "baby-showers"].map(getFilms));

@@ -37,7 +37,7 @@ export function Logo({ small = false }: { small?: boolean }) {
         <span
           className={`block font-display leading-tight whitespace-nowrap ${small ? "text-[1.375rem]" : "text-2xl sm:text-[1.75rem]"}`}
         >
-          Unik Art <em>Studios</em>
+          {site.name}
         </span>
         {!small && (
           <span className="block text-[0.6875rem] tracking-[0.25em] text-muted uppercase">

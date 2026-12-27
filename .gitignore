@@ -46,3 +46,6 @@ next-env.d.ts
 
 # full-size originals from the studio, not needed by the website
 /media-originals/
+
+# Windows shortcuts
+*.lnk

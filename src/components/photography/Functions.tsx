@@ -2,12 +2,13 @@
 
 import { motion, useMotionValueEvent, useScroll, useTransform } from "framer-motion";
 import { useRef, useState } from "react";
+import { FilmCard } from "@/components/films/FilmCard";
 import { PlayFilm } from "@/components/films/PlayFilm";
 import { Star } from "@/components/ui/Logo";
 import { LoopVideo } from "@/components/ui/LoopVideo";
 import { Bloom, Drift, ImageReveal, Reveal } from "@/components/ui/Motion";
 import { PhotoFrame } from "@/components/ui/PhotoFrame";
-import type { Chapter, Film } from "@/types/gallery";
+import type { Chapter, Film, Photo } from "@/types/gallery";
 
 /** Everything the studio covers: an opening, then each function in order, then the showreel. */
 export function Functions({ chapters, film }: { chapters: Chapter[]; film: Film }) {
@@ -125,7 +126,19 @@ const layouts = [
   { span: "col-span-6 sm:col-span-8", ratio: "aspect-[3/2]", drift: 14, sizes: "(min-width: 1024px) 680px, 100vw" },
 ];
 
-function ChapterPanel({ chapter: { slug, title, text, photos, clip }, flip }: { chapter: Chapter; flip: boolean }) {
+/** Upright photos keep their shape where the pattern would crop them to a landscape. Very tall ones always do. */
+function layoutFor({ width, height }: Photo, i: number) {
+  const layout = layouts[i % layouts.length];
+  const tall = height / width;
+  const ratio = tall > 1.65 ? "aspect-[9/16]" : tall > 1.3 ? "aspect-[2/3]" : "aspect-[4/5]";
+  if (tall > 1.65 && i % 3 === 0) return { ...layout, ratio };
+  if (tall < 1.1 || i % 3 === 0) return layout;
+  return i % 3 === 1
+    ? { ...layout, span: "col-span-3 sm:col-span-5", ratio }
+    : { ...layout, span: "col-span-6 sm:col-span-6", ratio, sizes: "(min-width: 1024px) 510px, 100vw" };
+}
+
+function ChapterPanel({ chapter: { slug, title, text, photos, clip, films }, flip }: { chapter: Chapter; flip: boolean }) {
   return (
     <article id={slug} className="scroll-mt-24 pb-28 lg:pb-44">
       <Reveal>
@@ -151,7 +164,7 @@ function ChapterPanel({ chapter: { slug, title, text, photos, clip }, flip }: { 
         </Reveal>
         <ul className={`col-span-full grid grid-cols-6 gap-3 sm:mt-6 sm:grid-cols-12 sm:gap-6 ${flip ? "sm:order-3 sm:[direction:rtl]" : ""}`}>
           {photos.map((photo, i) => {
-            const { span, ratio, drift, sizes } = layouts[i % layouts.length];
+            const { span, ratio, drift, sizes } = layoutFor(photo, i);
             return (
               <li key={photo.src} className={`${span} ${i % 3 === 1 ? "sm:col-start-7" : ""} ${i % 3 === 2 ? "sm:col-start-3" : ""}`}>
                 <Drift distance={drift}>
@@ -166,6 +179,11 @@ function ChapterPanel({ chapter: { slug, title, text, photos, clip }, flip }: { 
           })}
         </ul>
       </div>
+      {films.map((item) => (
+        <ImageReveal key={item.title} className="mt-8 lg:mt-16">
+          <FilmCard film={item} large className="aspect-[4/3] bg-tint sm:aspect-video" />
+        </ImageReveal>
+      ))}
     </article>
   );
 }

@@ -8,10 +8,10 @@ export const site = {
     "Photography and cinematic films for weddings, pre-wedding shoots, baby showers, maternity and family celebrations.",
   sinceYear: "2020",
   phones: ["+91 79854 70361", "+91 79854 72016"],
-  /** Digits only with country code. Turns on WhatsApp for the form and the contact page. */
+  /** Digits only with country code. Turns on WhatsApp on the contact page. */
   whatsapp: "917985470361" as string | null,
   email: "info@unikartstudio.com",
-  address: "F7QP+V6R, Kanpur, Uttar Pradesh",
+  address: "117/Q/483 Sarda Nagar Kanpur Near DNG Grand Gurudev",
   /** The studio on Google Maps: `embed` is drawn on the Contact page, `link` starts directions. No map shows while null. */
   map: {
     embed: "https://www.google.com/maps?q=26.4897289,80.2855301&z=17&hl=en&output=embed",
